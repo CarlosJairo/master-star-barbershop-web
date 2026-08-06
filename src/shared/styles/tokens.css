@@ -1,0 +1,39 @@
+:root {
+  /* Colores de marca */
+  --color-primary: #be1620;
+  --color-primary-dark: #ad0a14;
+  --color-secondary: #004bad;
+  --color-bg-dark: #0e0d0d;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1dcdc;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-text-inverse: #ffffff;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+
+  /* Tipografía */
+  --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+
+  /* Espaciado */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+
+  /* Bordes */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+
+  /* Sombras */
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
