@@ -1,8 +1,9 @@
 :root {
-  /* Colores de marca */
+  /* Colores de marca (fuente: referencia-frontend) */
   --color-primary: #be1620;
   --color-primary-dark: #ad0a14;
   --color-secondary: #004bad;
+  --color-secondary-hover: #004bad;
   --color-bg-dark: #0e0d0d;
   --color-surface: #ffffff;
   --color-surface-muted: #f1dcdc;
@@ -12,7 +13,12 @@
   --color-danger: #dc2626;
   --color-success: #16a34a;
 
-  /* Tipografía */
+  /* Gradientes de marca */
+  --gradient-primary: linear-gradient(to right, #be1721, #e19297);
+
+  /* Tipografía (fuente: referencia-frontend) */
+  --font-family-brand: "Open Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-family-display: "Fasthand", cursive;
   --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
