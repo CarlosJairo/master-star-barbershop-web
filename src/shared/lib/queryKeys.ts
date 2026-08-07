@@ -7,7 +7,8 @@ export const queryKeys = {
     ["barbershops", barbershopId, "employees"] as const,
   employee: (employeeId: string) => ["employees", employeeId] as const,
   employeeServices: (employeeId: string) => ["employees", employeeId, "services"] as const,
-  employeeSchedules: (employeeId: string) => ["employees", employeeId, "schedules"] as const,
+  employeeSchedules: (employeeId: string, from?: string, to?: string) =>
+    ["employees", employeeId, "schedules", { from, to }] as const,
   services: ["services"] as const,
   appointments: (params: Record<string, string | undefined>) => ["appointments", params] as const,
   barbershopAppointments: (barbershopId: string, status?: AppointmentStatus) =>

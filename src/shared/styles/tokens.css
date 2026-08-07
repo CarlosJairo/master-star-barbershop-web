@@ -1,25 +1,31 @@
 :root {
   /* Colores de marca (fuente: referencia-frontend) */
   --color-primary: #be1620;
-  --color-primary-dark: #ad0a14;
+  --color-primary-dark: #9e111a;
   --color-secondary: #004bad;
-  --color-secondary-hover: #004bad;
-  --color-bg-dark: #0e0d0d;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1dcdc;
-  --color-text: #1f2937;
-  --color-text-muted: #6b7280;
-  --color-text-inverse: #ffffff;
-  --color-danger: #dc2626;
-  --color-success: #16a34a;
+  --color-secondary-hover: #0a5fd0;
 
-  /* Gradientes de marca */
+  /* Superficies (tema claro) */
+  --color-bg: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f2f4;
+  --color-border: #d9dbe0;
+
+  /* Texto */
+  --color-text: #1a1d21;
+  --color-text-muted: #5c6370;
+  --color-text-inverse: #ffffff;
+
+  /* Semánticos */
+  --color-danger: #d3222c;
+  --color-success: #15803d;
+  --color-warning: #a16207;
+
+  /* Gradiente de marca: SOLO pantalla de registro */
   --gradient-primary: linear-gradient(to right, #be1721, #e19297);
 
-  /* Tipografía (fuente: referencia-frontend) */
-  --font-family-brand: "Open Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  --font-family-display: "Fasthand", cursive;
-  --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Tipografía: Poppins en toda la app */
+  --font-family-base: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;
@@ -41,5 +47,8 @@
   --radius-lg: 1rem;
 
   /* Sombras */
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 1px 3px rgb(16 24 40 / 0.08), 0 4px 12px rgb(16 24 40 / 0.06);
+
+  /* Foco (accesibilidad) */
+  --focus-ring-color: #004bad;
 }

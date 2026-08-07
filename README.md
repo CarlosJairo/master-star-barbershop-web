@@ -1,6 +1,6 @@
 # Master Star Barber Shop — Web
 
-Frontend de **Master Star Barber Shop**, gestor de citas para barberías. Construido con React 18 + TypeScript (estricto) + Vite + TanStack Query + react-router-dom 7.
+Frontend de **Master Star Barber Shop**, gestor de citas para barberías. Construido con React 18 + TypeScript (estricto) + Vite + TanStack Query + react-router-dom 7 + react-hook-form + zod.
 
 ## Requisitos
 
@@ -57,7 +57,7 @@ src/
 │   ├── lib/         # apiClient (axios), authStorage, queryKeys, utilidades
 │   ├── styles/      # tokens.css (identidad de marca), global.css, app.css
 │   ├── types/       # tipado de todas las respuestas del API
-│   └── ui/          # Button, Input, Alert, Badge, Loader, EmptyState, ErrorState, icons
+│   └── ui/          # Button, Input, Select, PasswordInput, ConfirmDialog, Alert, Badge, Loader, EmptyState, ErrorState, icons
 └── test/            # setup de vitest
 ```
 
@@ -98,6 +98,16 @@ Flujos críticos cubiertos con Vitest + Testing Library (jsdom):
 ```bash
 npm test
 ```
+
+## UI/UX (F8)
+
+- **Tema claro** global (tokens en `src/shared/styles/tokens.css`): superficie blanca, primario rojo de marca, acento azul. Poppins en toda la app (`@fontsource/poppins`).
+- El gradiente de marca y el fondo `fondo-login.png` se usan **solo** en registro y login respectivamente; el resto usa colores sólidos.
+- **Validación en vivo** con react-hook-form + zod en login, registro, `BarbershopForm`, `EmployeeForm` y `TimeSlotForm`.
+- **Ciudad con geolocalización**: `shared/lib/geo.ts` usa Geolocation + Nominatim para rellenar el campo `city` (el usuario puede escribirlo manualmente).
+- **Generador de horarios admin**: `TimeSlotForm` (días, rango horario, duración de turno) + agenda del empleado en `AdminEmployeesPage`.
+- **Flujo de reserva**: día strip de 14 días + franjas Mañana/Tarde/Noche en `EmployeeSchedulePage`.
+- **Accesibilidad**: `ConfirmDialog` accesible reemplaza `window.confirm`; `aria-invalid`/`aria-describedby` en campos; `aria-pressed` en toggles; header responsive con menú hamburguesa (`aria-expanded`).
 
 ## Deploy
 

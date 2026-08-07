@@ -25,6 +25,7 @@ export interface Barbershop {
   id: string;
   name: string;
   address: string;
+  city: string;
   weekSchedule: string;
   weekendSchedule: string;
   profilePhoto: string | null;
@@ -109,9 +110,21 @@ export interface LoginInput {
 export interface CreateBarbershopInput {
   name: string;
   address: string;
+  city: string;
   weekSchedule: string;
   weekendSchedule: string;
   profilePhoto?: string;
+}
+
+export type SlotDurationMinutes = 15 | 30 | 45 | 60;
+
+export interface GenerateTimeSlotsInput {
+  weekdays: number[];
+  startTime: string;
+  endTime: string;
+  slotDurationMinutes: SlotDurationMinutes;
+  fromDate: string;
+  toDate: string;
 }
 
 export interface CreateEmployeeInput {

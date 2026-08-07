@@ -10,8 +10,10 @@ import type {
 } from "@/shared/types/api";
 
 export const clientApi = {
-  async listBarbershops(): Promise<Barbershop[]> {
-    const response = await apiClient.get<ApiData<Barbershop[]>>(API_PATHS.BARBERSHOPS.LIST);
+  async listBarbershops(city?: string): Promise<Barbershop[]> {
+    const response = await apiClient.get<ApiData<Barbershop[]>>(API_PATHS.BARBERSHOPS.LIST, {
+      params: { city },
+    });
     return response.data.data;
   },
 
@@ -46,9 +48,14 @@ export const clientApi = {
     return response.data.data;
   },
 
-  async listEmployeeSchedules(employeeId: string): Promise<ScheduleDay[]> {
+  async listEmployeeSchedules(
+    employeeId: string,
+    from?: string,
+    to?: string,
+  ): Promise<ScheduleDay[]> {
     const response = await apiClient.get<ApiData<ScheduleDay[]>>(
       API_PATHS.EMPLOYEES.SCHEDULES(employeeId),
+      { params: { from, to } },
     );
     return response.data.data;
   },

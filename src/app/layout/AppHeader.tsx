@@ -5,14 +5,19 @@ import { MESSAGES } from "@/shared/constants/messages";
 import { ROLES } from "@/shared/constants/roles";
 import { ROUTES } from "@/shared/constants/routes";
 import { hasRole } from "@/shared/lib/auth";
-import { IconLogout, IconUser } from "@/shared/ui";
+import { IconLogout, IconMenu, IconUser, IconX } from "@/shared/ui";
 
 export function AppHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   if (!user) return null;
+
+  function closeMenu(): void {
+    setMenuOpen(false);
+  }
 
   async function handleLogout(): Promise<void> {
     setLoggingOut(true);
@@ -39,17 +44,35 @@ export function AppHeader() {
   return (
     <header className="app-header">
       <div className="app-header__inner">
-        <NavLink to={ROUTES.CLIENT.HOME} className="app-header__brand">
+        <NavLink to={ROUTES.CLIENT.HOME} className="app-header__brand" onClick={closeMenu}>
           <img src="/logo.png" alt={MESSAGES.APP_TITLE} className="app-header__logo" />
           <span className="app-header__name">{MESSAGES.APP_TITLE}</span>
         </NavLink>
 
-        <nav className="app-header__nav" aria-label="Navegación principal">
+        <button
+          type="button"
+          className="app-header__toggle"
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          aria-label="Abrir menú de navegación"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <IconX size={22} /> : <IconMenu size={22} />}
+        </button>
+
+        <nav
+          id="main-nav"
+          className={["app-header__nav", menuOpen ? "app-header__nav--open" : ""]
+            .filter(Boolean)
+            .join(" ")}
+          aria-label="Navegación principal"
+        >
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
+              onClick={closeMenu}
               className={({ isActive }) =>
                 ["app-header__link", isActive ? "app-header__link--active" : ""]
                   .filter(Boolean)
@@ -59,23 +82,23 @@ export function AppHeader() {
               {item.label}
             </NavLink>
           ))}
-        </nav>
 
-        <div className="app-header__user">
-          <NavLink to={ROUTES.CLIENT.PROFILE} className="app-header__profile">
-            <IconUser size={18} />
-            <span className="app-header__username">{user.name}</span>
-          </NavLink>
-          <button
-            type="button"
-            className="app-header__logout"
-            onClick={() => void handleLogout()}
-            disabled={loggingOut}
-          >
-            <IconLogout size={18} />
-            <span>{MESSAGES.AUTH.LOGOUT_BUTTON}</span>
-          </button>
-        </div>
+          <div className="app-header__user">
+            <NavLink to={ROUTES.CLIENT.PROFILE} className="app-header__profile" onClick={closeMenu}>
+              <IconUser size={18} />
+              <span className="app-header__username">{user.name}</span>
+            </NavLink>
+            <button
+              type="button"
+              className="app-header__logout"
+              onClick={() => void handleLogout()}
+              disabled={loggingOut}
+            >
+              <IconLogout size={18} />
+              <span>{MESSAGES.AUTH.LOGOUT_BUTTON}</span>
+            </button>
+          </div>
+        </nav>
       </div>
     </header>
   );

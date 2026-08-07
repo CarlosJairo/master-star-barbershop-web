@@ -47,9 +47,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(rgb(14 13 13 / 0.55), rgb(14 13 13 / 0.65)), url("/fondo-login.png");
-  background-size: cover;
-  background-position: center;
+  background: linear-gradient(180deg, rgb(190 22 32 / 0.07), rgb(190 22 32 / 0.02));
   padding: var(--spacing-8);
 }
 
@@ -65,22 +63,22 @@
   width: 6rem;
   height: 6rem;
   border-radius: 50%;
-  background: var(--gradient-primary);
+  background: var(--color-primary);
   color: var(--color-text-inverse);
   margin-bottom: var(--spacing-6);
 }
 
 .client-home__title {
-  font-family: var(--font-family-display);
+  font-family: var(--font-family-base);
   font-size: 3rem;
-  font-weight: 400;
-  color: var(--color-text-inverse);
+  font-weight: 700;
+  color: var(--color-text);
   margin-bottom: var(--spacing-4);
 }
 
 .client-home__subtitle {
   font-size: var(--font-size-lg);
-  color: rgb(255 255 255 / 0.9);
+  color: var(--color-text-muted);
   margin-bottom: var(--spacing-8);
 }
 
@@ -117,7 +115,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--gradient-primary);
+  background: var(--color-primary);
   color: var(--color-text-inverse);
 }
 
@@ -168,7 +166,7 @@
   width: 4.5rem;
   height: 4.5rem;
   border-radius: 50%;
-  background: var(--gradient-primary);
+  background: var(--color-primary);
   color: var(--color-text-inverse);
   margin-bottom: var(--spacing-2);
 }
@@ -198,6 +196,18 @@
   gap: var(--spacing-2);
   margin-bottom: var(--spacing-6);
   flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.filters .page__search {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 14rem;
+}
+
+.filters .field {
+  margin-bottom: 0;
+  min-width: 12rem;
 }
 
 .filters__button {
@@ -277,6 +287,72 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: var(--spacing-4);
+}
+
+.schedule__day-strip {
+  display: flex;
+  gap: var(--spacing-2);
+  overflow-x: auto;
+  padding-bottom: var(--spacing-2);
+}
+
+.schedule__day-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  min-width: 4rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-family: var(--font-family-base);
+  cursor: pointer;
+}
+
+.schedule__day-pill:hover {
+  border-color: var(--color-secondary);
+}
+
+.schedule__day-pill--selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.schedule__day-pill-weekday {
+  font-size: var(--font-size-sm);
+  text-transform: capitalize;
+}
+
+.schedule__day-pill-number {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.schedule__day-pill-month {
+  font-size: var(--font-size-sm);
+  text-transform: capitalize;
+}
+
+.schedule__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.schedule__group-title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-2);
+  text-transform: capitalize;
+}
+
+.schedule__summary-line {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
 
 .schedule__day {
@@ -384,9 +460,10 @@
   width: 5rem;
   height: 5rem;
   border-radius: 50%;
-  background: var(--gradient-primary);
+  background: var(--color-primary);
   color: var(--color-text-inverse);
-  font-family: var(--font-family-display);
+  font-family: var(--font-family-base);
+  font-weight: 600;
   font-size: 2.25rem;
 }
 
@@ -436,7 +513,7 @@
 /* ===== Paneles (admin / empleado) ===== */
 .panel-hero {
   text-align: center;
-  background: var(--gradient-primary);
+  background: var(--color-primary);
   color: var(--color-text-inverse);
   border-radius: var(--radius-lg);
   padding: var(--spacing-8);
@@ -455,9 +532,9 @@
 }
 
 .panel-hero__title {
-  font-family: var(--font-family-display);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-2xl);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .panel-hero__subtitle {
@@ -492,7 +569,7 @@
   width: 4.5rem;
   height: 4.5rem;
   border-radius: 50%;
-  background: var(--gradient-primary);
+  background: var(--color-primary);
   color: var(--color-text-inverse);
 }
 
@@ -573,4 +650,37 @@
   display: flex;
   gap: var(--spacing-2);
   margin-top: var(--spacing-2);
+}
+
+/* ===== Página no encontrada ===== */
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-8);
+  text-align: center;
+}
+
+.not-found__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.not-found__title {
+  font-size: var(--font-size-2xl);
+  color: var(--color-text);
+}
+
+.not-found__message {
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-2);
 }

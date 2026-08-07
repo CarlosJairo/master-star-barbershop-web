@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, Ref } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 
@@ -6,6 +6,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   loading?: boolean;
   fullWidth?: boolean;
+  ref?: Ref<HTMLButtonElement>;
 }
 
 export function Button({
@@ -16,6 +17,7 @@ export function Button({
   disabled,
   children,
   type = "button",
+  ref,
   ...rest
 }: ButtonProps) {
   const classes = ["btn", `btn--${variant}`, fullWidth ? "btn--full" : "", className]
@@ -23,7 +25,7 @@ export function Button({
     .join(" ");
 
   return (
-    <button type={type} className={classes} disabled={disabled || loading} {...rest}>
+    <button ref={ref} type={type} className={classes} disabled={disabled || loading} {...rest}>
       {loading && <span className="btn__spinner" aria-hidden="true" />}
       <span>{children}</span>
     </button>

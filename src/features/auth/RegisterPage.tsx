@@ -1,40 +1,40 @@
-import type { FormEvent } from "react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { MESSAGES } from "@/shared/constants/messages";
 import { ROUTES } from "@/shared/constants/routes";
 import { getDefaultRouteForUser } from "@/shared/lib/auth";
 import { getErrorMessage } from "@/shared/lib/apiClient";
-import { Alert, Button, Input } from "@/shared/ui";
+import { Alert, Button, Input, PasswordInput } from "@/shared/ui";
 import { useAuth } from "./useAuth";
+import { registerSchema, type RegisterFormValues } from "./validation";
 
 export function RegisterPage() {
-  const { register } = useAuth();
+  const { register: registerUser } = useAuth();
   const navigate = useNavigate();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [birthDate, setBirthDate] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterFormValues>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: { birthDate: "" },
+    mode: "onTouched",
+  });
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
-    event.preventDefault();
-    if (password !== confirmPassword) {
-      setError(MESSAGES.AUTH.PASSWORD_MISMATCH);
-      return;
-    }
+  async function submitForm(values: RegisterFormValues): Promise<void> {
     setError(null);
     setLoading(true);
     try {
-      const loggedUser = await register({
-        name,
-        email,
-        password,
-        phone,
-        ...(birthDate ? { birthDate } : {}),
+      const loggedUser = await registerUser({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+        phone: values.phone,
+        ...(values.birthDate ? { birthDate: values.birthDate } : {}),
       });
       void navigate(getDefaultRouteForUser(loggedUser), { replace: true });
     } catch (err) {
@@ -53,63 +53,53 @@ export function RegisterPage() {
           <p className="auth-card__subtitle">{MESSAGES.AUTH.REGISTER_SUBTITLE}</p>
         </div>
 
-        <form className="auth-form" onSubmit={(event) => void handleSubmit(event)}>
+        <form
+          className="auth-form"
+          onSubmit={(event) => void handleSubmit((values) => void submitForm(values))(event)}
+        >
           {error ? <Alert variant="error">{error}</Alert> : null}
           <Input
+            {...register("name")}
             label={MESSAGES.AUTH.NAME_LABEL}
-            name="name"
             placeholder={MESSAGES.AUTH.NAME_PLACEHOLDER}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            required
             autoComplete="name"
+            error={errors.name?.message}
           />
           <Input
+            {...register("email")}
             label={MESSAGES.AUTH.EMAIL_LABEL}
-            name="email"
             type="email"
             placeholder={MESSAGES.AUTH.EMAIL_PLACEHOLDER}
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
             autoComplete="email"
+            error={errors.email?.message}
           />
           <Input
+            {...register("phone")}
             label={MESSAGES.AUTH.PHONE_LABEL}
-            name="phone"
             type="tel"
             placeholder={MESSAGES.AUTH.PHONE_PLACEHOLDER}
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-            required
             autoComplete="tel"
+            error={errors.phone?.message}
           />
           <Input
+            {...register("birthDate")}
             label={MESSAGES.AUTH.BIRTH_DATE_LABEL}
-            name="birthDate"
             type="date"
-            value={birthDate}
-            onChange={(event) => setBirthDate(event.target.value)}
+            error={errors.birthDate?.message}
           />
-          <Input
+          <PasswordInput
+            {...register("password")}
             label={MESSAGES.AUTH.PASSWORD_LABEL}
-            name="password"
-            type="password"
             placeholder={MESSAGES.AUTH.PASSWORD_PLACEHOLDER}
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
             autoComplete="new-password"
+            error={errors.password?.message}
           />
-          <Input
+          <PasswordInput
+            {...register("confirmPassword")}
             label={MESSAGES.AUTH.CONFIRM_PASSWORD_LABEL}
-            name="confirmPassword"
-            type="password"
             placeholder={MESSAGES.AUTH.PASSWORD_PLACEHOLDER}
-            value={confirmPassword}
-            onChange={(event) => setConfirmPassword(event.target.value)}
-            required
             autoComplete="new-password"
+            error={errors.confirmPassword?.message}
           />
           <Button type="submit" fullWidth loading={loading}>
             {MESSAGES.AUTH.REGISTER_BUTTON}

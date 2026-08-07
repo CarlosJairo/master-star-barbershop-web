@@ -26,7 +26,12 @@
 .auth-card__brand {
   padding: var(--spacing-8) var(--spacing-8) var(--spacing-6);
   text-align: center;
+  background-color: var(--color-primary);
+}
+
+.auth-page--register .auth-card__brand {
   background-image: var(--gradient-primary);
+  background-color: transparent;
 }
 
 .auth-card__logo {
@@ -38,10 +43,10 @@
 
 .auth-card__title {
   margin-top: var(--spacing-3);
-  font-family: var(--font-family-display);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-2xl);
   color: var(--color-text-inverse);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .auth-card__subtitle {

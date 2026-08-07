@@ -2,10 +2,12 @@ import { API_PATHS } from "@/shared/constants/api";
 import { apiClient } from "@/shared/lib/apiClient";
 import type {
   ApiData,
+  ApiMessageResponse,
   Appointment,
   AppointmentStatus,
   CreateEmployeeInput,
   Employee,
+  GenerateTimeSlotsInput,
 } from "@/shared/types/api";
 
 export const adminApi = {
@@ -15,6 +17,18 @@ export const adminApi = {
       input,
     );
     return response.data.data;
+  },
+
+  async generateTimeSlots(
+    barbershopId: string,
+    employeeId: string,
+    input: GenerateTimeSlotsInput,
+  ): Promise<ApiMessageResponse> {
+    const response = await apiClient.post<ApiMessageResponse>(
+      API_PATHS.BARBERSHOPS.EMPLOYEES_TIME_SLOTS(barbershopId, employeeId),
+      input,
+    );
+    return response.data;
   },
 
   async listBarbershopAppointments(

@@ -3,17 +3,47 @@ import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { MESSAGES } from "@/shared/constants/messages";
 import { ROUTES } from "@/shared/constants/routes";
+import { addDays, toISODate } from "@/shared/lib/dates";
 import { formatDate, formatPrice, formatTime, interpolate } from "@/shared/lib/format";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import { Alert, Button, EmptyState, ErrorState, IconArrowLeft, Loader } from "@/shared/ui";
 import type { TimeSlot } from "@/shared/types/api";
-import { clientApi } from "./api";
 import { describeMutationError, useCreateAppointment } from "@/features/appointments/hooks";
+import { clientApi } from "./api";
+
+const DAYS_AHEAD = 14;
+
+interface DayOption {
+  iso: string;
+  weekday: string;
+  dayNumber: string;
+  month: string;
+}
+
+function buildDayOptions(): DayOption[] {
+  const result: DayOption[] = [];
+  const today = new Date();
+  for (let i = 0; i < DAYS_AHEAD; i += 1) {
+    const date = addDays(today, i);
+    result.push({
+      iso: toISODate(date),
+      weekday: date.toLocaleDateString("es-ES", { weekday: "short" }),
+      dayNumber: String(date.getDate()),
+      month: date.toLocaleDateString("es-ES", { month: "short" }),
+    });
+  }
+  return result;
+}
+
+function getHour(slot: TimeSlot): number {
+  return new Date(slot.startTime).getHours();
+}
 
 export function EmployeeSchedulePage() {
   const { barbershopId = "", employeeId = "" } = useParams();
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
+  const [selectedDay, setSelectedDay] = useState<string>(toISODate(new Date()));
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -24,8 +54,8 @@ export function EmployeeSchedulePage() {
   });
 
   const schedulesQuery = useQuery({
-    queryKey: queryKeys.employeeSchedules(employeeId),
-    queryFn: () => clientApi.listEmployeeSchedules(employeeId),
+    queryKey: queryKeys.employeeSchedules(employeeId, selectedDay, selectedDay),
+    queryFn: () => clientApi.listEmployeeSchedules(employeeId, selectedDay, selectedDay),
     enabled: employeeId.length > 0,
   });
 
@@ -34,7 +64,20 @@ export function EmployeeSchedulePage() {
   const employee = employeeQuery.data;
 
   const services = useMemo(() => employee?.services ?? [], [employee]);
-  const schedules = schedulesQuery.data ?? [];
+  const slots = useMemo(() => schedulesQuery.data?.[0]?.slots ?? [], [schedulesQuery.data]);
+  const days = useMemo(() => buildDayOptions(), []);
+
+  const slotGroups = useMemo(
+    () => [
+      { label: MESSAGES.SCHEDULE.MORNING, slots: slots.filter((slot) => getHour(slot) < 12) },
+      {
+        label: MESSAGES.SCHEDULE.AFTERNOON,
+        slots: slots.filter((slot) => getHour(slot) >= 12 && getHour(slot) < 18),
+      },
+      { label: MESSAGES.SCHEDULE.EVENING, slots: slots.filter((slot) => getHour(slot) >= 18) },
+    ],
+    [slots],
+  );
 
   const total = useMemo(
     () =>
@@ -44,6 +87,11 @@ export function EmployeeSchedulePage() {
     [services, selectedServiceIds],
   );
 
+  const selectedSlot = useMemo(
+    () => slots.find((slot) => slot.id === selectedSlotId) ?? null,
+    [slots, selectedSlotId],
+  );
+
   function toggleService(serviceId: string): void {
     setValidationError(null);
     setSelectedServiceIds((current) =>
@@ -51,6 +99,12 @@ export function EmployeeSchedulePage() {
         ? current.filter((id) => id !== serviceId)
         : [...current, serviceId],
     );
+  }
+
+  function handleDayChange(iso: string): void {
+    setSelectedDay(iso);
+    setSelectedSlotId(null);
+    setValidationError(null);
   }
 
   function toggleSlot(slot: TimeSlot): void {
@@ -123,6 +177,7 @@ export function EmployeeSchedulePage() {
                         .filter(Boolean)
                         .join(" ")}
                       onClick={() => toggleService(service.id)}
+                      aria-pressed={selected}
                     >
                       <span className="schedule__service-name">{service.name}</span>
                       <span className="schedule__service-price">{formatPrice(service.price)}</span>
@@ -134,38 +189,75 @@ export function EmployeeSchedulePage() {
           </section>
 
           <section className="schedule__section">
-            <h2 className="schedule__heading">{MESSAGES.SCHEDULE.SELECT_SLOT}</h2>
-            {schedules.length === 0 ? (
-              <EmptyState message={MESSAGES.SCHEDULE.NO_SLOTS} />
+            <h2 className="schedule__heading">{MESSAGES.SCHEDULE.SELECT_DAY}</h2>
+            <div
+              className="schedule__day-strip"
+              role="group"
+              aria-label={MESSAGES.SCHEDULE.SELECT_DAY}
+            >
+              {days.map((day) => {
+                const selected = day.iso === selectedDay;
+                return (
+                  <button
+                    key={day.iso}
+                    type="button"
+                    className={[
+                      "schedule__day-pill",
+                      selected ? "schedule__day-pill--selected" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                    onClick={() => handleDayChange(day.iso)}
+                    aria-pressed={selected}
+                  >
+                    <span className="schedule__day-pill-weekday">{day.weekday}</span>
+                    <span className="schedule__day-pill-number">{day.dayNumber}</span>
+                    <span className="schedule__day-pill-month">{day.month}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="schedule__section">
+            <h2 className="schedule__heading">
+              {MESSAGES.SCHEDULE.SELECT_SLOT} · {formatDate(selectedDay)}
+            </h2>
+            {slots.length === 0 ? (
+              <EmptyState message={MESSAGES.SCHEDULE.NO_AVAILABLE_DAY} />
             ) : (
-              <div className="schedule__days">
-                {schedules.map((day) => (
-                  <div key={day.date} className="schedule__day">
-                    <h3 className="schedule__day-title">{formatDate(day.date)}</h3>
-                    <div className="schedule__slots">
-                      {day.slots.map((slot) => {
-                        const selected = slot.id === selectedSlotId;
-                        return (
-                          <button
-                            key={slot.id}
-                            type="button"
-                            disabled={!slot.available}
-                            className={[
-                              "schedule__slot",
-                              selected ? "schedule__slot--selected" : "",
-                              slot.available ? "" : "schedule__slot--taken",
-                            ]
-                              .filter(Boolean)
-                              .join(" ")}
-                            onClick={() => toggleSlot(slot)}
-                          >
-                            {formatTime(slot.startTime)}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
+              <div className="schedule__groups">
+                {slotGroups.map(
+                  (group) =>
+                    group.slots.length > 0 && (
+                      <div key={group.label} className="schedule__group">
+                        <h3 className="schedule__group-title">{group.label}</h3>
+                        <div className="schedule__slots">
+                          {group.slots.map((slot) => {
+                            const selected = slot.id === selectedSlotId;
+                            return (
+                              <button
+                                key={slot.id}
+                                type="button"
+                                disabled={!slot.available}
+                                className={[
+                                  "schedule__slot",
+                                  selected ? "schedule__slot--selected" : "",
+                                  slot.available ? "" : "schedule__slot--taken",
+                                ]
+                                  .filter(Boolean)
+                                  .join(" ")}
+                                onClick={() => toggleSlot(slot)}
+                                aria-pressed={selected}
+                              >
+                                {formatTime(slot.startTime)}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ),
+                )}
               </div>
             )}
           </section>
@@ -175,6 +267,11 @@ export function EmployeeSchedulePage() {
               <span>{MESSAGES.SCHEDULE.TOTAL}:</span>
               <strong>{formatPrice(total)}</strong>
             </div>
+            {selectedSlot ? (
+              <p className="schedule__summary-line">
+                {formatDate(selectedDay)} · {formatTime(selectedSlot.startTime)}
+              </p>
+            ) : null}
             {validationError ? <Alert variant="error">{validationError}</Alert> : null}
             {createMutation.isError ? (
               <Alert variant="error">{describeMutationError(createMutation.error)}</Alert>
@@ -182,7 +279,7 @@ export function EmployeeSchedulePage() {
             <Button
               onClick={handleConfirm}
               loading={createMutation.isPending}
-              disabled={schedules.length === 0}
+              disabled={slots.length === 0}
             >
               {MESSAGES.SCHEDULE.CONFIRM_BUTTON}
             </Button>

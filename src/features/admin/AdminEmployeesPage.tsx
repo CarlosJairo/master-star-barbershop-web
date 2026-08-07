@@ -4,6 +4,8 @@ import { clientApi } from "@/features/client/api";
 import { usersApi } from "@/features/users/api";
 import { MESSAGES } from "@/shared/constants/messages";
 import { ROLES } from "@/shared/constants/roles";
+import { addDays, toISODate } from "@/shared/lib/dates";
+import { formatDate, formatTime } from "@/shared/lib/format";
 import { getErrorMessage } from "@/shared/lib/apiClient";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import {
@@ -11,13 +13,15 @@ import {
   Button,
   EmptyState,
   ErrorState,
+  IconClock,
   IconSearch,
   IconUser,
   Input,
   Loader,
 } from "@/shared/ui";
-import type { User } from "@/shared/types/api";
+import type { Employee, User } from "@/shared/types/api";
 import { EmployeeForm } from "./EmployeeForm";
+import { TimeSlotForm } from "./TimeSlotForm";
 import { useMyBarbershop } from "./hooks";
 
 export function AdminEmployeesPage() {
@@ -27,6 +31,7 @@ export function AdminEmployeesPage() {
   const [selectedClient, setSelectedClient] = useState<User | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [registerSuccess, setRegisterSuccess] = useState(false);
+  const [scheduleEmployee, setScheduleEmployee] = useState<Employee | null>(null);
 
   const barbershopId = myBarbershopQuery.data?.id;
 
@@ -39,6 +44,16 @@ export function AdminEmployeesPage() {
   const servicesQuery = useQuery({
     queryKey: queryKeys.services,
     queryFn: () => clientApi.listServices(),
+  });
+
+  const agendaFrom = toISODate(new Date());
+  const agendaTo = toISODate(addDays(new Date(), 13));
+
+  const agendaQuery = useQuery({
+    queryKey: queryKeys.employeeSchedules(scheduleEmployee?.id ?? "", agendaFrom, agendaTo),
+    queryFn: () =>
+      clientApi.listEmployeeSchedules(scheduleEmployee?.id ?? "", agendaFrom, agendaTo),
+    enabled: scheduleEmployee !== null,
   });
 
   async function handleSearch(): Promise<void> {
@@ -67,6 +82,7 @@ export function AdminEmployeesPage() {
   if (employeesQuery.isError) return <ErrorState onRetry={() => void employeesQuery.refetch()} />;
 
   const employees = employeesQuery.data ?? [];
+  const agenda = agendaQuery.data ?? [];
 
   return (
     <section className="page">
@@ -146,11 +162,48 @@ export function AdminEmployeesPage() {
                 {employee.description ? (
                   <p className="employee-card__description">{employee.description}</p>
                 ) : null}
+                <Button variant="secondary" onClick={() => setScheduleEmployee(employee)}>
+                  <IconClock size={16} />
+                  {MESSAGES.TIMESLOT.GENERATE_BUTTON}
+                </Button>
               </article>
             ))}
           </div>
         )}
       </section>
+
+      {scheduleEmployee && barbershopId ? (
+        <section className="admin-section">
+          <h2 className="admin-section__title">
+            {MESSAGES.TIMESLOT.GENERATE_TITLE} · {scheduleEmployee.user.name}
+          </h2>
+          <TimeSlotForm
+            barbershopId={barbershopId}
+            employeeId={scheduleEmployee.id}
+            onGenerated={() => void agendaQuery.refetch()}
+          />
+
+          <h3 className="admin-section__title">{MESSAGES.TIMESLOT.AGENDA_TITLE}</h3>
+          {agenda.length === 0 ? (
+            <EmptyState message={MESSAGES.TIMESLOT.NO_AGENDA} />
+          ) : (
+            <div className="schedule__days">
+              {agenda.map((day) => (
+                <div key={day.date} className="schedule__day">
+                  <h4 className="schedule__day-title">{formatDate(day.date)}</h4>
+                  <div className="schedule__slots">
+                    {day.slots.map((slot) => (
+                      <span key={slot.id} className="schedule__slot" aria-hidden="true">
+                        {formatTime(slot.startTime)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : null}
     </section>
   );
 }

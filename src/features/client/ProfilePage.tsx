@@ -11,7 +11,7 @@ import { getErrorMessage } from "@/shared/lib/apiClient";
 import { formatDate } from "@/shared/lib/format";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
-import { Alert, Badge, Button, Loader } from "@/shared/ui";
+import { Alert, Badge, Button, ConfirmDialog, Loader } from "@/shared/ui";
 import { clientApi } from "./api";
 import { BarbershopForm } from "./BarbershopForm";
 
@@ -20,6 +20,7 @@ export function ProfilePage() {
   const navigate = useNavigate();
   const [registered, setRegistered] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const barbershopsQuery = useQuery({
     queryKey: queryKeys.barbershops,
@@ -34,7 +35,7 @@ export function ProfilePage() {
   );
 
   async function handleDelete(): Promise<void> {
-    if (!window.confirm(MESSAGES.PROFILE.DELETE_CONFIRM)) return;
+    setConfirmDelete(false);
     setDeleteError(null);
     try {
       await usersApi.delete(currentUser.id);
@@ -74,7 +75,7 @@ export function ProfilePage() {
           {hasRole(user, ROLES.ADMIN) ? (
             <>
               {deleteError ? <Alert variant="error">{deleteError}</Alert> : null}
-              <Button variant="danger" onClick={() => void handleDelete()}>
+              <Button variant="danger" onClick={() => setConfirmDelete(true)}>
                 {MESSAGES.PROFILE.DELETE_BUTTON}
               </Button>
             </>
@@ -88,7 +89,9 @@ export function ProfilePage() {
             <>
               <h2 className="profile__panel-title">{MESSAGES.PROFILE.HAS_BARBERSHOP}</h2>
               <p className="profile__line">{myBarbershop.name}</p>
-              <p className="profile__line">{myBarbershop.address}</p>
+              <p className="profile__line">
+                {myBarbershop.address}, {myBarbershop.city}
+              </p>
               <Link
                 to={buildRoute(ROUTES.CLIENT.BARBERSHOP_EMPLOYEES, {
                   barbershopId: myBarbershop.id,
@@ -104,6 +107,15 @@ export function ProfilePage() {
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmDelete}
+        title={MESSAGES.PROFILE.DELETE_BUTTON}
+        message={MESSAGES.PROFILE.DELETE_CONFIRM}
+        confirmLabel={MESSAGES.PROFILE.DELETE_BUTTON}
+        onConfirm={() => void handleDelete()}
+        onCancel={() => setConfirmDelete(false)}
+      />
     </section>
   );
 }

@@ -1,18 +1,21 @@
+import { useState } from "react";
 import { appointmentApi } from "@/features/appointments/api";
 import { AppointmentsList } from "@/features/appointments/AppointmentsList";
 import { describeMutationError, useCancelAppointment } from "@/features/appointments/hooks";
 import { PayControl } from "@/features/appointments/PayControl";
 import { MESSAGES } from "@/shared/constants/messages";
 import { queryKeys } from "@/shared/lib/queryKeys";
-import { Alert, Button } from "@/shared/ui";
+import { Alert, Button, ConfirmDialog } from "@/shared/ui";
 import type { Appointment, AppointmentStatus } from "@/shared/types/api";
 
 export function AppointmentsPage() {
   const cancelMutation = useCancelAppointment();
+  const [confirmTarget, setConfirmTarget] = useState<Appointment | null>(null);
 
-  function handleCancel(appointment: Appointment): void {
-    if (!window.confirm(MESSAGES.APPOINTMENTS.CANCEL_CONFIRM)) return;
-    cancelMutation.mutate(appointment.id);
+  function handleConfirmCancel(): void {
+    if (!confirmTarget) return;
+    cancelMutation.mutate(confirmTarget.id);
+    setConfirmTarget(null);
   }
 
   function renderActions(appointment: Appointment): React.ReactNode {
@@ -23,7 +26,7 @@ export function AppointmentsPage() {
         <Button
           variant="danger"
           loading={cancelMutation.isPending}
-          onClick={() => handleCancel(appointment)}
+          onClick={() => setConfirmTarget(appointment)}
         >
           {MESSAGES.APPOINTMENTS.CANCEL_BUTTON}
         </Button>
@@ -32,19 +35,29 @@ export function AppointmentsPage() {
   }
 
   return (
-    <AppointmentsList
-      title={MESSAGES.APPOINTMENTS.TITLE}
-      emptyMessage={MESSAGES.APPOINTMENTS.EMPTY}
-      buildQuery={(status: AppointmentStatus | undefined) => ({
-        queryKey: queryKeys.appointments(status ? { status } : {}),
-        queryFn: () => appointmentApi.list(status ? { status } : {}),
-      })}
-      notice={
-        cancelMutation.isError ? (
-          <Alert variant="error">{describeMutationError(cancelMutation.error)}</Alert>
-        ) : null
-      }
-      renderActions={renderActions}
-    />
+    <>
+      <AppointmentsList
+        title={MESSAGES.APPOINTMENTS.TITLE}
+        emptyMessage={MESSAGES.APPOINTMENTS.EMPTY}
+        buildQuery={(status: AppointmentStatus | undefined) => ({
+          queryKey: queryKeys.appointments(status ? { status } : {}),
+          queryFn: () => appointmentApi.list(status ? { status } : {}),
+        })}
+        notice={
+          cancelMutation.isError ? (
+            <Alert variant="error">{describeMutationError(cancelMutation.error)}</Alert>
+          ) : null
+        }
+        renderActions={renderActions}
+      />
+      <ConfirmDialog
+        open={confirmTarget !== null}
+        title={MESSAGES.APPOINTMENTS.CANCEL_BUTTON}
+        message={MESSAGES.APPOINTMENTS.CANCEL_CONFIRM}
+        loading={cancelMutation.isPending}
+        onConfirm={handleConfirmCancel}
+        onCancel={() => setConfirmTarget(null)}
+      />
+    </>
   );
 }

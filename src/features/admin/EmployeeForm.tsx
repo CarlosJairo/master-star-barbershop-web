@@ -1,11 +1,13 @@
-import type { FormEvent } from "react";
 import { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/lib/apiClient";
 import { Alert, Button, Input } from "@/shared/ui";
 import type { Service, User } from "@/shared/types/api";
 import { adminApi } from "./api";
+import { employeeSchema, type EmployeeFormValues } from "./validation";
 
 interface EmployeeFormProps {
   barbershopId: string;
@@ -23,117 +25,116 @@ export function EmployeeForm({
   onCancel,
 }: EmployeeFormProps) {
   const queryClient = useQueryClient();
-  const [specialty, setSpecialty] = useState("");
-  const [description, setDescription] = useState("");
-  const [hireDate, setHireDate] = useState("");
-  const [nationalId, setNationalId] = useState("");
-  const [emergencyContact, setEmergencyContact] = useState("");
-  const [baseSalary, setBaseSalary] = useState("");
-  const [address, setAddress] = useState("");
-  const [serviceIds, setServiceIds] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm<EmployeeFormValues>({
+    resolver: zodResolver(employeeSchema),
+    defaultValues: {
+      description: "",
+      hireDate: "",
+      emergencyContact: "",
+      address: "",
+      serviceIds: [],
+    },
+    mode: "onTouched",
+  });
+
+  const selectedServiceIds = watch("serviceIds");
 
   function toggleService(serviceId: string): void {
-    setServiceIds((current) =>
-      current.includes(serviceId)
-        ? current.filter((id) => id !== serviceId)
-        : [...current, serviceId],
-    );
+    const next = selectedServiceIds.includes(serviceId)
+      ? selectedServiceIds.filter((id) => id !== serviceId)
+      : [...selectedServiceIds, serviceId];
+    setValue("serviceIds", next, { shouldValidate: true });
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
-    event.preventDefault();
+  async function submitForm(values: EmployeeFormValues): Promise<void> {
     setError(null);
-    setLoading(true);
     try {
       await adminApi.registerEmployee(barbershopId, {
         userId: client.id,
-        specialty,
-        ...(description ? { description } : {}),
-        hireDate: hireDate ? new Date(hireDate).toISOString() : new Date().toISOString(),
-        nationalId,
-        ...(emergencyContact ? { emergencyContact } : {}),
-        baseSalary: String(Number(baseSalary)),
-        ...(address ? { address } : {}),
-        serviceIds,
+        specialty: values.specialty,
+        ...(values.description ? { description: values.description } : {}),
+        hireDate: values.hireDate
+          ? new Date(values.hireDate).toISOString()
+          : new Date().toISOString(),
+        nationalId: values.nationalId,
+        ...(values.emergencyContact ? { emergencyContact: values.emergencyContact } : {}),
+        baseSalary: String(Number(values.baseSalary)),
+        ...(values.address ? { address: values.address } : {}),
+        serviceIds: values.serviceIds,
       });
       await queryClient.invalidateQueries({ queryKey: ["barbershops"] });
       onSuccess();
     } catch (err) {
       setError(getErrorMessage(err));
-    } finally {
-      setLoading(false);
     }
   }
 
   return (
-    <form className="form employee-form" onSubmit={(event) => void handleSubmit(event)}>
+    <form
+      className="form employee-form"
+      onSubmit={(event) => void handleSubmit((values) => void submitForm(values))(event)}
+    >
       <div className="employee-form__client">
         {MESSAGES.APPOINTMENTS.CLIENT_LABEL}: <strong>{client.name}</strong> · {client.email}
       </div>
       {error ? <Alert variant="error">{error}</Alert> : null}
 
       <Input
+        {...register("specialty")}
         label={MESSAGES.ADMIN.EMPLOYEE_FORM.SPECIALTY_LABEL}
-        name="specialty"
         placeholder={MESSAGES.ADMIN.EMPLOYEE_FORM.SPECIALTY_PLACEHOLDER}
-        value={specialty}
-        onChange={(event) => setSpecialty(event.target.value)}
-        required
+        error={errors.specialty?.message}
       />
       <Input
+        {...register("description")}
         label={MESSAGES.ADMIN.EMPLOYEE_FORM.DESCRIPTION_LABEL}
-        name="description"
         placeholder={MESSAGES.ADMIN.EMPLOYEE_FORM.DESCRIPTION_PLACEHOLDER}
-        value={description}
-        onChange={(event) => setDescription(event.target.value)}
+        error={errors.description?.message}
       />
       <Input
+        {...register("hireDate")}
         label={MESSAGES.ADMIN.EMPLOYEE_FORM.HIRE_DATE_LABEL}
-        name="hireDate"
         type="date"
-        value={hireDate}
-        onChange={(event) => setHireDate(event.target.value)}
-        required
+        error={errors.hireDate?.message}
       />
       <Input
+        {...register("nationalId")}
         label={MESSAGES.ADMIN.EMPLOYEE_FORM.NATIONAL_ID_LABEL}
-        name="nationalId"
         placeholder={MESSAGES.ADMIN.EMPLOYEE_FORM.NATIONAL_ID_PLACEHOLDER}
-        value={nationalId}
-        onChange={(event) => setNationalId(event.target.value)}
-        required
+        error={errors.nationalId?.message}
       />
       <Input
+        {...register("emergencyContact")}
         label={MESSAGES.ADMIN.EMPLOYEE_FORM.EMERGENCY_LABEL}
-        name="emergencyContact"
         placeholder={MESSAGES.ADMIN.EMPLOYEE_FORM.EMERGENCY_PLACEHOLDER}
-        value={emergencyContact}
-        onChange={(event) => setEmergencyContact(event.target.value)}
+        error={errors.emergencyContact?.message}
       />
       <Input
+        {...register("baseSalary")}
         label={MESSAGES.ADMIN.EMPLOYEE_FORM.BASE_SALARY_LABEL}
-        name="baseSalary"
         type="number"
         min={1}
         placeholder={MESSAGES.ADMIN.EMPLOYEE_FORM.BASE_SALARY_PLACEHOLDER}
-        value={baseSalary}
-        onChange={(event) => setBaseSalary(event.target.value)}
-        required
+        error={errors.baseSalary?.message}
       />
       <Input
+        {...register("address")}
         label={MESSAGES.ADMIN.EMPLOYEE_FORM.ADDRESS_LABEL}
-        name="address"
-        value={address}
-        onChange={(event) => setAddress(event.target.value)}
+        error={errors.address?.message}
       />
 
       <div className="employee-form__services">
         <p className="field__label">{MESSAGES.ADMIN.EMPLOYEE_FORM.SERVICES_LABEL}</p>
         <div className="schedule__services">
           {services.map((service) => {
-            const selected = serviceIds.includes(service.id);
+            const selected = selectedServiceIds.includes(service.id);
             return (
               <button
                 key={service.id}
@@ -142,16 +143,20 @@ export function EmployeeForm({
                   .filter(Boolean)
                   .join(" ")}
                 onClick={() => toggleService(service.id)}
+                aria-pressed={selected}
               >
                 <span className="schedule__service-name">{service.name}</span>
               </button>
             );
           })}
         </div>
+        {errors.serviceIds?.message ? (
+          <p className="field__error">{errors.serviceIds.message}</p>
+        ) : null}
       </div>
 
       <div className="employee-form__actions">
-        <Button type="submit" loading={loading}>
+        <Button type="submit" loading={isSubmitting}>
           {MESSAGES.ADMIN.EMPLOYEE_FORM.SUBMIT_BUTTON}
         </Button>
         <Button type="button" variant="ghost" onClick={onCancel}>
