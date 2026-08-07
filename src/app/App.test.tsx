@@ -5,13 +5,13 @@ import { AppProviders } from "./providers/AppProviders";
 import { MESSAGES } from "@/shared/constants/messages";
 
 describe("App", () => {
-  it("renderiza el título de la aplicación en la página de inicio", () => {
+  it("renderiza el título de la aplicación en el login", async () => {
     render(
       <AppProviders>
         <App />
       </AppProviders>,
     );
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(MESSAGES.APP_TITLE);
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(MESSAGES.APP_TITLE);
   });
 });

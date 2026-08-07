@@ -1,0 +1,80 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-6);
+  background-image: url("/fondo-login.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.auth-page--register {
+  background-image: var(--gradient-primary);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+}
+
+.auth-card__brand {
+  padding: var(--spacing-8) var(--spacing-8) var(--spacing-6);
+  text-align: center;
+  background-image: var(--gradient-primary);
+}
+
+.auth-card__logo {
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.3));
+}
+
+.auth-card__title {
+  margin-top: var(--spacing-3);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-inverse);
+  font-weight: 400;
+}
+
+.auth-card__subtitle {
+  margin-top: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  color: rgb(255 255 255 / 0.9);
+}
+
+.auth-form {
+  padding: var(--spacing-6) var(--spacing-8);
+}
+
+.auth-card__hint {
+  margin-top: var(--spacing-2);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.auth-card__footer {
+  padding: var(--spacing-4) var(--spacing-8) var(--spacing-6);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  border-top: 1px solid #eee;
+}
+
+.auth-card__link {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-card__link:hover {
+  text-decoration: underline;
+}

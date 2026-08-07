@@ -2,8 +2,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { AppProviders } from "./app/providers/AppProviders";
-import "./shared/styles/global.css";
-import "./shared/styles/tokens.css";
+import "@/shared/styles/global.css";
+import "@/shared/styles/tokens.css";
+import "@/shared/styles/app.css";
+import "@/shared/ui/ui.css";
+import "@/app/layout/layout.css";
+import "@/features/auth/auth.css";
+import "@/features/appointments/appointments.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

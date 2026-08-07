@@ -1,0 +1,115 @@
+.appointment-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-6);
+  border-top: 4px solid var(--color-primary);
+}
+
+.appointment-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+}
+
+.appointment-card__barbershop {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-1);
+}
+
+.appointment-card__employee {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.appointment-card__badges {
+  display: flex;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+.appointment-card__date {
+  margin-top: var(--spacing-3);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.appointment-card__services {
+  margin-top: var(--spacing-3);
+  padding: var(--spacing-3);
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+}
+
+.appointment-card__label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.appointment-card__service-list {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--spacing-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.appointment-card__service {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text);
+}
+
+.appointment-card__footer {
+  margin-top: var(--spacing-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+}
+
+.appointment-card__total {
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+}
+
+.appointment-card__actions {
+  display: flex;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+.pay-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-2);
+}
+
+.pay-control__label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.pay-control__row {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.pay-control__select {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}

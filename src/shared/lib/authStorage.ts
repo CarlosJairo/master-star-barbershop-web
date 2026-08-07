@@ -1,0 +1,31 @@
+import { STORAGE_KEYS } from "@/shared/constants/storage";
+import type { User } from "@/shared/types/api";
+
+export const authStorage = {
+  getAccessToken(): string | null {
+    return localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+  },
+
+  setAccessToken(token: string): void {
+    localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, token);
+  },
+
+  getUser(): User | null {
+    const raw = localStorage.getItem(STORAGE_KEYS.USER);
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw) as User;
+    } catch {
+      return null;
+    }
+  },
+
+  setUser(user: User): void {
+    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+  },
+
+  clear(): void {
+    localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+    localStorage.removeItem(STORAGE_KEYS.USER);
+  },
+};

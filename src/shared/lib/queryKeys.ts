@@ -1,0 +1,17 @@
+import type { AppointmentStatus } from "@/shared/types/api";
+
+export const queryKeys = {
+  barbershops: ["barbershops"] as const,
+  barbershop: (barbershopId: string) => ["barbershops", barbershopId] as const,
+  barbershopEmployees: (barbershopId: string) =>
+    ["barbershops", barbershopId, "employees"] as const,
+  employee: (employeeId: string) => ["employees", employeeId] as const,
+  employeeServices: (employeeId: string) => ["employees", employeeId, "services"] as const,
+  employeeSchedules: (employeeId: string) => ["employees", employeeId, "schedules"] as const,
+  services: ["services"] as const,
+  appointments: (params: Record<string, string | undefined>) => ["appointments", params] as const,
+  barbershopAppointments: (barbershopId: string, status?: AppointmentStatus) =>
+    ["barbershop-appointments", barbershopId, status] as const,
+  users: (params: Record<string, string | undefined>) => ["users", params] as const,
+  myBarbershop: (ownerId: string) => ["my-barbershop", ownerId] as const,
+} as const;
