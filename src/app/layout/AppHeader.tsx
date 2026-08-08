@@ -46,7 +46,6 @@ export function AppHeader() {
       <div className="app-header__inner">
         <NavLink to={ROUTES.CLIENT.HOME} className="app-header__brand" onClick={closeMenu}>
           <img src="/logo.png" alt={MESSAGES.APP_TITLE} className="app-header__logo" />
-          <span className="app-header__name">{MESSAGES.APP_TITLE}</span>
         </NavLink>
 
         <button
