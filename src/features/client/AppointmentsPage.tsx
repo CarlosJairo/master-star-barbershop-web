@@ -42,8 +42,8 @@ export function AppointmentsPage() {
         title={MESSAGES.APPOINTMENTS.TITLE}
         emptyMessage={MESSAGES.APPOINTMENTS.EMPTY}
         buildQuery={(status: AppointmentStatus | undefined) => ({
-          queryKey: queryKeys.appointments(status ? { status } : {}),
-          queryFn: () => appointmentApi.list(status ? { status } : {}),
+          queryKey: queryKeys.appointments({ ...(status ? { status } : {}), scope: "client" }),
+          queryFn: () => appointmentApi.list({ ...(status ? { status } : {}), scope: "client" }),
         })}
         notice={
           cancelMutation.isError ? (

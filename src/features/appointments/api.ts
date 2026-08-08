@@ -13,6 +13,7 @@ export interface AppointmentListParams {
   status?: AppointmentStatus;
   employeeId?: string;
   barbershopId?: string;
+  scope?: "client";
 }
 
 export const appointmentApi = {
@@ -21,6 +22,7 @@ export const appointmentApi = {
     if (params.status) query.set("status", params.status);
     if (params.employeeId) query.set("employeeId", params.employeeId);
     if (params.barbershopId) query.set("barbershopId", params.barbershopId);
+    if (params.scope) query.set("scope", params.scope);
     const qs = query.toString();
     const response = await apiClient.get<ApiData<Appointment[]>>(
       qs ? `${API_PATHS.APPOINTMENTS.LIST}?${qs}` : API_PATHS.APPOINTMENTS.LIST,
