@@ -6,6 +6,7 @@ import { AdminBarbershopsPage } from "@/features/admin/AdminBarbershopsPage";
 import { AdminClientDetailPage } from "@/features/admin/AdminClientDetailPage";
 import { AdminEmployeeDetailPage } from "@/features/admin/AdminEmployeeDetailPage";
 import { AdminEmployeesPage } from "@/features/admin/AdminEmployeesPage";
+import { AdminEmployeeRegisterPage } from "@/features/admin/AdminEmployeeRegisterPage";
 import { AdminHomePage } from "@/features/admin/AdminHomePage";
 import { AdminReservationsPage } from "@/features/admin/AdminReservationsPage";
 import { LoginPage } from "@/features/auth/LoginPage";
@@ -52,6 +53,10 @@ export function AppRouter() {
               <Route path={ROUTES.ADMIN.HOME} element={<AdminHomePage />} />
               <Route path={ROUTES.ADMIN.RESERVATIONS} element={<AdminReservationsPage />} />
               <Route path={ROUTES.ADMIN.EMPLOYEES} element={<AdminEmployeesPage />} />
+              <Route
+                path={ROUTES.ADMIN.EMPLOYEE_REGISTER}
+                element={<AdminEmployeeRegisterPage />}
+              />
               <Route path={ROUTES.ADMIN.EMPLOYEE_DETAIL} element={<AdminEmployeeDetailPage />} />
               <Route path={ROUTES.ADMIN.CLIENT_DETAIL} element={<AdminClientDetailPage />} />
               <Route path={ROUTES.ADMIN.BARBERSHOP} element={<AdminBarbershopsPage />} />

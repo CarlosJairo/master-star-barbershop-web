@@ -39,10 +39,6 @@ export function AdminEmployeeDetailPage() {
           ) : null}
           <h2 className="profile__panel-title">{MESSAGES.ADMIN.EMPLOYEE_FORM.HIRE_DATE_LABEL}</h2>
           <p className="profile__line">{formatDate(employee.hireDate)}</p>
-          <h2 className="profile__panel-title">{MESSAGES.ADMIN.EMPLOYEE_FORM.BASE_SALARY_LABEL}</h2>
-          <p className="profile__line">{formatPrice(employee.baseSalary)}</p>
-          <h2 className="profile__panel-title">{MESSAGES.ADMIN.EMPLOYEE_FORM.ADDRESS_LABEL}</h2>
-          <p className="profile__line">{employee.address}</p>
           <h2 className="profile__panel-title">{MESSAGES.ADMIN.EMPLOYEE_FORM.SERVICES_LABEL}</h2>
           {employee.services.length === 0 ? (
             <p className="profile__line">{MESSAGES.EMPTY}</p>

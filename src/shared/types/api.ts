@@ -42,8 +42,6 @@ export interface Barbershop {
 }
 
 export interface TimeSlot {
-  id: string;
-  date: string;
   startTime: string;
   available: boolean;
 }
@@ -60,8 +58,7 @@ export interface Employee {
   hireDate: string;
   nationalId: string;
   emergencyContact: string | null;
-  baseSalary: string;
-  address: string | null;
+  schedule: ScheduleDayRange[];
   barbershopId: string;
   user: User;
   services: Service[];
@@ -89,7 +86,6 @@ export interface Appointment {
   paymentMethod: PaymentMethod;
   durationMinutes: number;
   scheduledFor: string;
-  timeSlot: TimeSlot | null;
   services: AppointmentService[];
   payment: {
     id: string;
@@ -140,17 +136,6 @@ export interface BarbershopStats {
   cancelled: number;
 }
 
-export type SlotDurationMinutes = 15 | 30 | 45 | 60;
-
-export interface GenerateTimeSlotsInput {
-  weekdays: number[];
-  startTime: string;
-  endTime: string;
-  slotDurationMinutes: SlotDurationMinutes;
-  fromDate: string;
-  toDate: string;
-}
-
 export interface CreateEmployeeInput {
   userId: string;
   specialty: string;
@@ -158,8 +143,6 @@ export interface CreateEmployeeInput {
   hireDate: string;
   nationalId: string;
   emergencyContact?: string;
-  baseSalary: string;
-  address?: string;
   serviceIds: string[];
 }
 
@@ -168,7 +151,7 @@ export interface CreateAppointmentInput {
   employeeId: string;
   barbershopId: string;
   serviceIds: string[];
-  timeSlotId: string;
+  scheduledFor: string;
   paymentMethod?: PaymentMethod;
 }
 

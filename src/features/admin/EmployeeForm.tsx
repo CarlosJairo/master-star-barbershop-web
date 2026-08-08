@@ -38,7 +38,6 @@ export function EmployeeForm({
       description: "",
       hireDate: "",
       emergencyContact: "",
-      address: "",
       serviceIds: [],
     },
     mode: "onTouched",
@@ -65,8 +64,6 @@ export function EmployeeForm({
           : new Date().toISOString(),
         nationalId: values.nationalId,
         ...(values.emergencyContact ? { emergencyContact: values.emergencyContact } : {}),
-        baseSalary: String(Number(values.baseSalary)),
-        ...(values.address ? { address: values.address } : {}),
         serviceIds: values.serviceIds,
       });
       await queryClient.invalidateQueries({ queryKey: ["barbershops"] });
@@ -115,19 +112,6 @@ export function EmployeeForm({
         label={MESSAGES.ADMIN.EMPLOYEE_FORM.EMERGENCY_LABEL}
         placeholder={MESSAGES.ADMIN.EMPLOYEE_FORM.EMERGENCY_PLACEHOLDER}
         error={errors.emergencyContact?.message}
-      />
-      <Input
-        {...register("baseSalary")}
-        label={MESSAGES.ADMIN.EMPLOYEE_FORM.BASE_SALARY_LABEL}
-        type="number"
-        min={1}
-        placeholder={MESSAGES.ADMIN.EMPLOYEE_FORM.BASE_SALARY_PLACEHOLDER}
-        error={errors.baseSalary?.message}
-      />
-      <Input
-        {...register("address")}
-        label={MESSAGES.ADMIN.EMPLOYEE_FORM.ADDRESS_LABEL}
-        error={errors.address?.message}
       />
 
       <div className="employee-form__services">

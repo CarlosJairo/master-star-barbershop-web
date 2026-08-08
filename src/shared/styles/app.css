@@ -657,19 +657,7 @@
 }
 
 .admin-search {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--spacing-3);
   margin-bottom: var(--spacing-4);
-}
-
-.admin-search .field {
-  flex: 1;
-  margin-bottom: 0;
-}
-
-.admin-search .btn {
-  white-space: nowrap;
 }
 
 .admin-results__list {

@@ -20,8 +20,6 @@ export const API_PATHS = {
     STATS: (barbershopId: string) => `/barbershops/${barbershopId}/stats`,
     APPOINTMENTS: (barbershopId: string) => `/barbershops/${barbershopId}/appointments`,
     EMPLOYEES: (barbershopId: string) => `/barbershops/${barbershopId}/employees`,
-    EMPLOYEES_TIME_SLOTS: (barbershopId: string, employeeId: string) =>
-      `/barbershops/${barbershopId}/employees/${employeeId}/time-slots`,
   },
   EMPLOYEES: {
     BY_ID: (employeeId: string) => `/employees/${employeeId}`,

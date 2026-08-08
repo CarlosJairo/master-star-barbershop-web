@@ -74,10 +74,11 @@ export const clientApi = {
     employeeId: string,
     from?: string,
     to?: string,
+    durationMinutes?: number,
   ): Promise<ScheduleDay[]> {
     const response = await apiClient.get<ApiData<ScheduleDay[]>>(
       API_PATHS.EMPLOYEES.SCHEDULES(employeeId),
-      { params: { from, to } },
+      { params: { from, to, durationMinutes } },
     );
     return response.data.data;
   },

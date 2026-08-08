@@ -45,7 +45,7 @@ export function EmployeeSchedulePage() {
   const { barbershopId = "", employeeId = "" } = useParams();
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
   const [selectedDay, setSelectedDay] = useState<string>(toISODate(new Date()));
-  const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
+  const [selectedStartTime, setSelectedStartTime] = useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("CASH");
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -55,19 +55,31 @@ export function EmployeeSchedulePage() {
     enabled: employeeId.length > 0,
   });
 
-  const schedulesQuery = useQuery({
-    queryKey: queryKeys.employeeSchedules(employeeId, selectedDay, selectedDay),
-    queryFn: () => clientApi.listEmployeeSchedules(employeeId, selectedDay, selectedDay),
-    enabled: employeeId.length > 0,
-  });
-
   const createMutation = useCreateAppointment();
 
   const employee = employeeQuery.data;
 
   const services = useMemo(() => employee?.services ?? [], [employee]);
-  const slots = useMemo(() => schedulesQuery.data?.[0]?.slots ?? [], [schedulesQuery.data]);
+
+  const totalDuration = useMemo(
+    () =>
+      services
+        .filter((service) => selectedServiceIds.includes(service.id))
+        .reduce((sum, service) => sum + service.durationMinutes, 0),
+    [services, selectedServiceIds],
+  );
+
+  const requestDuration = totalDuration > 0 ? totalDuration : undefined;
+
+  const schedulesQuery = useQuery({
+    queryKey: queryKeys.employeeSchedules(employeeId, selectedDay, selectedDay, requestDuration),
+    queryFn: () =>
+      clientApi.listEmployeeSchedules(employeeId, selectedDay, selectedDay, requestDuration),
+    enabled: employeeId.length > 0,
+  });
+
   const days = useMemo(() => buildDayOptions(), []);
+  const slots = useMemo(() => schedulesQuery.data?.[0]?.slots ?? [], [schedulesQuery.data]);
 
   const slotGroups = useMemo(
     () => [
@@ -89,17 +101,9 @@ export function EmployeeSchedulePage() {
     [services, selectedServiceIds],
   );
 
-  const totalDuration = useMemo(
-    () =>
-      services
-        .filter((service) => selectedServiceIds.includes(service.id))
-        .reduce((sum, service) => sum + service.durationMinutes, 0),
-    [services, selectedServiceIds],
-  );
-
   const selectedSlot = useMemo(
-    () => slots.find((slot) => slot.id === selectedSlotId) ?? null,
-    [slots, selectedSlotId],
+    () => slots.find((slot) => slot.startTime === selectedStartTime) ?? null,
+    [slots, selectedStartTime],
   );
 
   function toggleService(serviceId: string): void {
@@ -113,14 +117,14 @@ export function EmployeeSchedulePage() {
 
   function handleDayChange(iso: string): void {
     setSelectedDay(iso);
-    setSelectedSlotId(null);
+    setSelectedStartTime(null);
     setValidationError(null);
   }
 
   function toggleSlot(slot: TimeSlot): void {
     if (!slot.available) return;
     setValidationError(null);
-    setSelectedSlotId((current) => (current === slot.id ? null : slot.id));
+    setSelectedStartTime((current) => (current === slot.startTime ? null : slot.startTime));
   }
 
   function handleConfirm(): void {
@@ -128,7 +132,7 @@ export function EmployeeSchedulePage() {
       setValidationError(MESSAGES.SCHEDULE.REQUIRED_SERVICE);
       return;
     }
-    if (!selectedSlotId) {
+    if (!selectedStartTime) {
       setValidationError(MESSAGES.SCHEDULE.REQUIRED_SLOT);
       return;
     }
@@ -137,7 +141,7 @@ export function EmployeeSchedulePage() {
       employeeId,
       barbershopId,
       serviceIds: selectedServiceIds,
-      timeSlotId: selectedSlotId,
+      scheduledFor: selectedStartTime,
       paymentMethod,
     });
   }
@@ -245,10 +249,10 @@ export function EmployeeSchedulePage() {
                         <h3 className="schedule__group-title">{group.label}</h3>
                         <div className="schedule__slots">
                           {group.slots.map((slot) => {
-                            const selected = slot.id === selectedSlotId;
+                            const selected = slot.startTime === selectedStartTime;
                             return (
                               <button
-                                key={slot.id}
+                                key={slot.startTime}
                                 type="button"
                                 disabled={!slot.available}
                                 className={[

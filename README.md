@@ -104,9 +104,9 @@ npm test
 - **Tema claro** global (tokens en `src/shared/styles/tokens.css`): superficie blanca, primario rojo de marca, acento azul. Poppins en toda la app (`@fontsource/poppins`).
 - El fondo `fondo-login.png` se usa **solo** en login; el gradiente de marca queda reservado al registro de peluquería (el registro de usuario usa una composición de 2 columnas sin gradiente); el resto usa colores sólidos.
 - **Registro rediseñado** (`RegisterPage`): composición de 2 columnas en desktop (marca oscura con logo en badge + beneficios, formulario blanco con grid teléfono/fecha), 1 columna en móvil; validación en vivo por campo, `PasswordInput` con mostrar/ocultar y botón con estado de loading.
-- **Validación en vivo** con react-hook-form + zod en login, registro, `BarbershopForm`, `EmployeeForm` y `TimeSlotForm`.
+- **Validación en vivo** con react-hook-form + zod en login, registro, `BarbershopForm` y `EmployeeForm`.
 - **Ciudad con geolocalización**: `shared/lib/geo.ts` usa Geolocation + Nominatim para rellenar el campo `city` (el usuario puede escribirlo manualmente).
-- **Generador de horarios admin**: `TimeSlotForm` (días, rango horario, duración de turno) + agenda del empleado en `AdminEmployeesPage`.
+- **Disponibilidad dinámica**: `EmployeeSchedulePage` consulta los horarios por día (paso 30 min) enviando la duración acumulada de los servicios seleccionados; los slots pasados/ocupados aparecen deshabilitados y la reserva envía `scheduledFor`.
 - **Flujo de reserva**: día strip de 14 días + franjas Mañana/Tarde/Noche en `EmployeeSchedulePage`.
 - **Accesibilidad**: `ConfirmDialog` accesible reemplaza `window.confirm`; `aria-invalid`/`aria-describedby` en campos; `aria-pressed` en toggles; header responsive con menú hamburguesa (`aria-expanded`).
 
