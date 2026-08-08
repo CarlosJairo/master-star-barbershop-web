@@ -1,9 +1,10 @@
 import { MESSAGES } from "@/shared/constants/messages";
 
 export const IMAGE_MAX_BYTES = 5_000_000;
+export const IMAGE_MAX_CHARS = 7_000_000;
 
 export function isImageDataUrl(value: string): boolean {
-  return value === "" || (value.startsWith("data:image/") && value.length <= IMAGE_MAX_BYTES);
+  return value === "" || (value.startsWith("data:image/") && value.length <= IMAGE_MAX_CHARS);
 }
 
 export function fileToDataUrl(file: File): Promise<string> {

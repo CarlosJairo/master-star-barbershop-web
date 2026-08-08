@@ -9,7 +9,6 @@ import { ROLES } from "@/shared/constants/roles";
 import { ROUTES } from "@/shared/constants/routes";
 import { hasRole } from "@/shared/lib/auth";
 import { getErrorMessage } from "@/shared/lib/apiClient";
-import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import { Alert, Button, ConfirmDialog, ImageUpload, Loader, UserInfoCard } from "@/shared/ui";
 import { clientApi } from "./api";
@@ -102,11 +101,7 @@ export function ProfilePage() {
               <p className="profile__line">
                 {myBarbershop.address}, {myBarbershop.city}
               </p>
-              <Link
-                to={buildRoute(ROUTES.CLIENT.BARBERSHOP_EMPLOYEES, {
-                  barbershopId: myBarbershop.id,
-                })}
-              >
+              <Link to={ROUTES.ADMIN.HOME}>
                 <Button>{MESSAGES.PROFILE.BARBERSHOP_LINK}</Button>
               </Link>
             </>
