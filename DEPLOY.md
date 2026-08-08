@@ -44,7 +44,7 @@ Y haz redeploy de la API (o usa los deploys automáticos al empujar a `main`).
 ## 4. Verificación end-to-end
 
 1. Abre la URL de Vercel → login.
-2. Pulsa **"Entrar como demo"** (`demo@masterstar.com` / `Demo!12345`).
+2. Pulsa el enlace **"Ingresar como demo"** (`demo@masterstar.com` / `Demo!12345`).
 3. Navega por clientes, empleados y admin; confirma que el refresh automático de sesión funciona tras ~15 min de inactividad.
 
 ## Notas

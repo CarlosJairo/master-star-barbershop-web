@@ -216,8 +216,9 @@
 }
 
 .auth-card__logo {
-  width: 5rem;
-  height: 5rem;
+  margin-left: auto;
+  margin-right: auto;
+  width: 10rem;
   object-fit: contain;
   filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.3));
 }
@@ -240,11 +241,27 @@
   padding: var(--spacing-6) var(--spacing-8);
 }
 
-.auth-card__hint {
-  margin-top: var(--spacing-2);
-  text-align: center;
+.auth-card__demo {
+  display: block;
+  margin: var(--spacing-2) auto 0;
+  padding: var(--spacing-1) var(--spacing-2);
+  border: none;
+  background-color: transparent;
+  font-family: var(--font-family-base);
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.auth-card__demo:hover {
+  color: var(--color-secondary-hover);
+}
+
+.auth-card__demo:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .auth-card__footer {

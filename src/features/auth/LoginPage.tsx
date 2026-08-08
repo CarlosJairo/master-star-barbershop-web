@@ -74,16 +74,14 @@ export function LoginPage() {
           <Button type="submit" fullWidth loading={loading}>
             {MESSAGES.AUTH.LOGIN_BUTTON}
           </Button>
-          <Button
+          <button
             type="button"
-            variant="secondary"
-            fullWidth
-            disabled={loading}
+            className="auth-card__demo"
             onClick={handleDemoLogin}
+            disabled={loading}
           >
             {MESSAGES.AUTH.DEMO_BUTTON}
-          </Button>
-          <p className="auth-card__hint">{MESSAGES.AUTH.DEMO_HINT}</p>
+          </button>
         </form>
 
         <p className="auth-card__footer">

@@ -18,7 +18,7 @@ Copia `.env.example` a `.env` y define `VITE_API_URL` apuntando a la API (por de
 
 ### Acceso demo
 
-Desde la pantalla de login usa el botón **"Entrar como demo"** o las credenciales del seed:
+Desde la pantalla de login usa el enlace **"Ingresar como demo"** o las credenciales del seed:
 
 | Rol           | Email                     | Contraseña   |
 | ------------- | ------------------------- | ------------ |
@@ -92,7 +92,7 @@ src/
 Flujos críticos cubiertos con Vitest + Testing Library (jsdom):
 
 - Guards de rutas: redirección de visitantes, acceso por rol, redirección por rol no permitido.
-- Login demo: el botón inicia sesión con la cuenta de demostración.
+- Login demo: el enlace "Ingresar como demo" inicia sesión con la cuenta de demostración.
 - `AppHeader`: muestra el usuario autenticado y cierra sesión.
 
 ```bash
