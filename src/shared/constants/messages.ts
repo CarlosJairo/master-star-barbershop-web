@@ -68,6 +68,11 @@ export const MESSAGES = {
     BIRTH_DATE_LABEL: "Fecha de nacimiento",
     CONFIRM_PASSWORD_LABEL: "Confirmar contraseña",
     REGISTER_BUTTON: "Registrarse",
+    REGISTER_PERKS: [
+      "Reserva tu cita en línea en minutos",
+      "Encuentra la peluquería ideal para ti",
+      "Paga en línea o en el local, como prefieras",
+    ],
     HAVE_ACCOUNT: "¿Ya tienes cuenta?",
     LOGIN_LINK: "Ingresa aquí",
     LOGIN_SUCCESS: "Bienvenido de nuevo",
