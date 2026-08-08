@@ -140,7 +140,7 @@
   background-color: rgb(255 255 255 / 0.15);
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 69.1875rem) {
   .app-header__toggle {
     display: inline-flex;
   }
