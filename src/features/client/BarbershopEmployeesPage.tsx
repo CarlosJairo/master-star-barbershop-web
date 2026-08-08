@@ -1,7 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
+import { useAuth } from "@/features/auth/useAuth";
 import { MESSAGES } from "@/shared/constants/messages";
+import { ROLES } from "@/shared/constants/roles";
 import { ROUTES } from "@/shared/constants/routes";
+import { hasRole } from "@/shared/lib/auth";
 import { interpolate } from "@/shared/lib/format";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
@@ -10,6 +13,7 @@ import { clientApi } from "./api";
 
 export function BarbershopEmployeesPage() {
   const { barbershopId = "" } = useParams();
+  const { user } = useAuth();
 
   const barbershopQuery = useQuery({
     queryKey: queryKeys.barbershop(barbershopId),
@@ -33,6 +37,7 @@ export function BarbershopEmployeesPage() {
 
   const barbershop = barbershopQuery.data;
   const employees = employeesQuery.data ?? [];
+  const isAdmin = hasRole(user, ROLES.ADMIN);
 
   return (
     <section className="page">
@@ -44,7 +49,16 @@ export function BarbershopEmployeesPage() {
       </h1>
 
       {employees.length === 0 ? (
-        <EmptyState message={MESSAGES.EMPLOYEES.NONE} />
+        <EmptyState
+          message={MESSAGES.EMPLOYEES.NONE}
+          action={
+            isAdmin ? (
+              <Link to={ROUTES.ADMIN.EMPLOYEES}>
+                <Button variant="secondary">{MESSAGES.ADMIN.EMPTY_EMPLOYEES_ACTION}</Button>
+              </Link>
+            ) : null
+          }
+        />
       ) : (
         <div className="cards-grid">
           {employees.map((employee) => (

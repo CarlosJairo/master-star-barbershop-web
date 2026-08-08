@@ -32,12 +32,6 @@ export function ScheduleEditor({ value, onChange, error }: ScheduleEditorProps) 
     onChange([...value, { day, open: base.open, close: base.close, ...patch }]);
   }
 
-  function applyAll(): void {
-    const source = value[0];
-    if (!source) return;
-    onChange(value.map((entry) => ({ ...entry, open: source.open, close: source.close })));
-  }
-
   return (
     <div className="field">
       <span className="field__label">{MESSAGES.BARBERSHOP_FORM.SCHEDULE_LABEL}</span>
@@ -84,11 +78,6 @@ export function ScheduleEditor({ value, onChange, error }: ScheduleEditorProps) 
             </div>
           );
         })}
-        {value.length > 1 ? (
-          <button type="button" className="schedule-editor__apply" onClick={applyAll}>
-            {MESSAGES.BARBERSHOP_FORM.SCHEDULE_APPLY_ALL}
-          </button>
-        ) : null}
       </div>
       {error ? <p className="field__error">{error}</p> : null}
     </div>

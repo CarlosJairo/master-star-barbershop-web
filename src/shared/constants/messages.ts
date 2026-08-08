@@ -114,7 +114,7 @@ export const MESSAGES = {
 
   EMPLOYEES: {
     TITLE: "Empleados de {name}",
-    NONE: "Esta peluquería aún no tiene empleados",
+    NONE: "Esta peluquería aún no tiene empleados.",
     SPECIALTY: "Especialidad",
     SELECT_BUTTON: "Ver horarios",
     DESCRIBES: "Describe tus servicios",
@@ -201,7 +201,6 @@ export const MESSAGES = {
     SCHEDULE_OPEN_LABEL: "Abre",
     SCHEDULE_CLOSE_LABEL: "Cierra",
     SCHEDULE_ENABLED_LABEL: "Atiende",
-    SCHEDULE_APPLY_ALL: "Aplicar a todos los días",
     PHOTO_LABEL: "Foto de perfil (opcional)",
     SUBMIT_BUTTON: "Registrar",
     EDIT_SUBMIT: "Guardar cambios",

@@ -150,21 +150,7 @@ export function AdminEmployeesPage() {
       <section className="admin-section">
         <h2 className="admin-section__title">{MESSAGES.ADMIN.EMPLOYEES_BUTTON}</h2>
         {employees.length === 0 ? (
-          <EmptyState
-            message={MESSAGES.ADMIN.EMPTY_EMPLOYEES}
-            action={
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  document
-                    .getElementById("admin-register")
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                }
-              >
-                {MESSAGES.ADMIN.EMPTY_EMPLOYEES_ACTION}
-              </Button>
-            }
-          />
+          <EmptyState message={MESSAGES.ADMIN.EMPTY_EMPLOYEES} />
         ) : (
           <div className="cards-grid">
             {employees.map((employee) => (

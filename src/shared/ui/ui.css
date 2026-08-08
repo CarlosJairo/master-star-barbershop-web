@@ -239,22 +239,6 @@
   color: var(--color-text);
 }
 
-.schedule-editor__apply {
-  align-self: flex-start;
-  border: none;
-  background-color: transparent;
-  color: var(--color-secondary);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  cursor: pointer;
-  padding: var(--spacing-1) 0;
-}
-
-.schedule-editor__apply:hover {
-  text-decoration: underline;
-}
-
 /* ===== Loader ===== */
 .loader {
   display: flex;
