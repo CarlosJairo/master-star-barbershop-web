@@ -7,9 +7,10 @@ import { addDays, toISODate } from "@/shared/lib/dates";
 import { formatDate, formatPrice, formatTime, interpolate } from "@/shared/lib/format";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
-import { Alert, Button, EmptyState, ErrorState, IconArrowLeft, Loader } from "@/shared/ui";
-import type { TimeSlot } from "@/shared/types/api";
+import { Alert, Button, EmptyState, ErrorState, IconArrowLeft, Loader, Select } from "@/shared/ui";
+import type { PaymentMethod, TimeSlot } from "@/shared/types/api";
 import { describeMutationError, useCreateAppointment } from "@/features/appointments/hooks";
+import { PAYMENT_METHODS } from "@/features/appointments/api";
 import { clientApi } from "./api";
 
 const DAYS_AHEAD = 14;
@@ -45,6 +46,7 @@ export function EmployeeSchedulePage() {
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
   const [selectedDay, setSelectedDay] = useState<string>(toISODate(new Date()));
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("CASH");
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const employeeQuery = useQuery({
@@ -84,6 +86,14 @@ export function EmployeeSchedulePage() {
       services
         .filter((service) => selectedServiceIds.includes(service.id))
         .reduce((sum, service) => sum + Number(service.price), 0),
+    [services, selectedServiceIds],
+  );
+
+  const totalDuration = useMemo(
+    () =>
+      services
+        .filter((service) => selectedServiceIds.includes(service.id))
+        .reduce((sum, service) => sum + service.durationMinutes, 0),
     [services, selectedServiceIds],
   );
 
@@ -128,6 +138,7 @@ export function EmployeeSchedulePage() {
       barbershopId,
       serviceIds: selectedServiceIds,
       timeSlotId: selectedSlotId,
+      paymentMethod,
     });
   }
 
@@ -267,6 +278,19 @@ export function EmployeeSchedulePage() {
               <span>{MESSAGES.SCHEDULE.TOTAL}:</span>
               <strong>{formatPrice(total)}</strong>
             </div>
+            <p className="schedule__summary-line">
+              {MESSAGES.SCHEDULE.DURATION_LABEL}:{" "}
+              {interpolate(MESSAGES.SCHEDULE.DURATION_MINUTES, {
+                minutes: String(totalDuration),
+              })}
+            </p>
+            <Select
+              label={MESSAGES.PAYMENT.METHOD_LABEL}
+              name="paymentMethod"
+              value={paymentMethod}
+              onChange={(event) => setPaymentMethod(event.target.value as PaymentMethod)}
+              options={PAYMENT_METHODS}
+            />
             {selectedSlot ? (
               <p className="schedule__summary-line">
                 {formatDate(selectedDay)} · {formatTime(selectedSlot.startTime)}

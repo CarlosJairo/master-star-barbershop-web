@@ -166,6 +166,95 @@
   color: var(--color-danger);
 }
 
+/* ===== Subida de imagen ===== */
+.image-upload {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.image-upload__preview,
+.image-upload__placeholder {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.image-upload__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.image-upload__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+}
+
+.image-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ===== Editor de horario ===== */
+.schedule-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.schedule-editor__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.schedule-editor__row--head {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.schedule-editor__cell {
+  min-width: 0;
+}
+
+.schedule-editor__day {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.schedule-editor__apply {
+  align-self: flex-start;
+  border: none;
+  background-color: transparent;
+  color: var(--color-secondary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  padding: var(--spacing-1) 0;
+}
+
+.schedule-editor__apply:hover {
+  text-decoration: underline;
+}
+
 /* ===== Loader ===== */
 .loader {
   display: flex;

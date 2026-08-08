@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { MESSAGES } from "@/shared/constants/messages";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui";
-import type { Appointment, AppointmentStatus } from "@/shared/types/api";
+import type { Appointment, AppointmentStatus, User } from "@/shared/types/api";
 import { AppointmentCard } from "./AppointmentCard";
 
 interface AppointmentsListProps {
@@ -15,6 +15,9 @@ interface AppointmentsListProps {
   };
   notice?: ReactNode;
   renderActions: (appointment: Appointment) => ReactNode;
+  showClient?: boolean | undefined;
+  renderClientName?: ((client: User) => ReactNode) | undefined;
+  renderEmployeeName?: ((employee: Appointment["employee"], name: string) => ReactNode) | undefined;
 }
 
 interface FilterOption {
@@ -35,6 +38,9 @@ export function AppointmentsList({
   buildQuery,
   notice,
   renderActions,
+  showClient = false,
+  renderClientName,
+  renderEmployeeName,
 }: AppointmentsListProps) {
   const [filter, setFilter] = useState<AppointmentStatus | undefined>(undefined);
   const query = useQuery(buildQuery(filter));
@@ -74,6 +80,9 @@ export function AppointmentsList({
               key={appointment.id}
               appointment={appointment}
               actions={renderActions(appointment)}
+              showClient={showClient}
+              renderClientName={renderClientName}
+              renderEmployeeName={renderEmployeeName}
             />
           ))}
         </div>

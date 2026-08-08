@@ -3,9 +3,12 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { MESSAGES } from "@/shared/constants/messages";
 import { ROUTES } from "@/shared/constants/routes";
+import { getErrorMessage } from "@/shared/lib/apiClient";
+import { locateCity } from "@/shared/lib/geo";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import {
+  Alert,
   Button,
   EmptyState,
   ErrorState,
@@ -20,6 +23,8 @@ import { clientApi } from "./api";
 export function BarbershopsPage() {
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("");
+  const [locating, setLocating] = useState(false);
+  const [locateError, setLocateError] = useState<string | null>(null);
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: queryKeys.barbershops,
     queryFn: () => clientApi.listBarbershops(),
@@ -41,6 +46,20 @@ export function BarbershopsPage() {
       return matchesName && matchesCity;
     });
   }, [data, search, city]);
+
+  async function handleLocate(): Promise<void> {
+    setLocateError(null);
+    setLocating(true);
+    try {
+      const locatedCity = await locateCity();
+      setCity(locatedCity);
+      setSearch("");
+    } catch (err) {
+      setLocateError(getErrorMessage(err));
+    } finally {
+      setLocating(false);
+    }
+  }
 
   if (isLoading) return <Loader />;
   if (isError) return <ErrorState onRetry={() => void refetch()} />;
@@ -70,7 +89,12 @@ export function BarbershopsPage() {
             options={cityOptions}
           />
         ) : null}
+        <Button variant="secondary" onClick={() => void handleLocate()} loading={locating}>
+          <IconMapPin size={16} />
+          {MESSAGES.BARBERSHOPS.USE_MY_LOCATION}
+        </Button>
       </div>
+      {locateError ? <Alert variant="error">{locateError}</Alert> : null}
 
       {filtered.length === 0 ? (
         <EmptyState message={emptyMessage} />

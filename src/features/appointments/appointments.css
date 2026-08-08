@@ -25,6 +25,22 @@
   font-size: var(--font-size-sm);
 }
 
+.appointment-card__client {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-1);
+}
+
+.appointment-card__link {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.appointment-card__link:hover {
+  text-decoration: underline;
+}
+
 .appointment-card__badges {
   display: flex;
   gap: var(--spacing-2);
@@ -112,4 +128,11 @@
   font-size: var(--font-size-base);
   background-color: var(--color-surface);
   color: var(--color-text);
+}
+
+.pay-control__note {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-success);
 }

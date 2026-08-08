@@ -1,5 +1,10 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { RootLayout } from "@/app/layout/RootLayout";
+import { AdminBarbershopDetailPage } from "@/features/admin/AdminBarbershopDetailPage";
+import { AdminBarbershopEditPage } from "@/features/admin/AdminBarbershopEditPage";
+import { AdminBarbershopsPage } from "@/features/admin/AdminBarbershopsPage";
+import { AdminClientDetailPage } from "@/features/admin/AdminClientDetailPage";
+import { AdminEmployeeDetailPage } from "@/features/admin/AdminEmployeeDetailPage";
 import { AdminEmployeesPage } from "@/features/admin/AdminEmployeesPage";
 import { AdminHomePage } from "@/features/admin/AdminHomePage";
 import { AdminReservationsPage } from "@/features/admin/AdminReservationsPage";
@@ -47,6 +52,14 @@ export function AppRouter() {
               <Route path={ROUTES.ADMIN.HOME} element={<AdminHomePage />} />
               <Route path={ROUTES.ADMIN.RESERVATIONS} element={<AdminReservationsPage />} />
               <Route path={ROUTES.ADMIN.EMPLOYEES} element={<AdminEmployeesPage />} />
+              <Route path={ROUTES.ADMIN.EMPLOYEE_DETAIL} element={<AdminEmployeeDetailPage />} />
+              <Route path={ROUTES.ADMIN.CLIENT_DETAIL} element={<AdminClientDetailPage />} />
+              <Route path={ROUTES.ADMIN.BARBERSHOP} element={<AdminBarbershopsPage />} />
+              <Route
+                path={ROUTES.ADMIN.BARBERSHOP_DETAIL}
+                element={<AdminBarbershopDetailPage />}
+              />
+              <Route path={ROUTES.ADMIN.BARBERSHOP_EDIT} element={<AdminBarbershopEditPage />} />
             </Route>
 
             <Route element={<ProtectedRoute allowedRoles={[ROLES.EMPLOYEE]} />}>

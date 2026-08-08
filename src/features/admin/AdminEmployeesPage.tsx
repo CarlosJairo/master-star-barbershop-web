@@ -1,12 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { clientApi } from "@/features/client/api";
 import { usersApi } from "@/features/users/api";
 import { MESSAGES } from "@/shared/constants/messages";
 import { ROLES } from "@/shared/constants/roles";
+import { ROUTES } from "@/shared/constants/routes";
 import { addDays, toISODate } from "@/shared/lib/dates";
 import { formatDate, formatTime } from "@/shared/lib/format";
 import { getErrorMessage } from "@/shared/lib/apiClient";
+import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import {
   Alert,
@@ -92,7 +95,7 @@ export function AdminEmployeesPage() {
         <Alert variant="success">{MESSAGES.ADMIN.REGISTER_EMPLOYEE_SUCCESS}</Alert>
       ) : null}
 
-      <section className="admin-section">
+      <section className="admin-section" id="admin-register">
         <h2 className="admin-section__title">{MESSAGES.ADMIN.REGISTER_EMPLOYEE_BUTTON}</h2>
         {searchError ? <Alert variant="error">{searchError}</Alert> : null}
 
@@ -147,7 +150,21 @@ export function AdminEmployeesPage() {
       <section className="admin-section">
         <h2 className="admin-section__title">{MESSAGES.ADMIN.EMPLOYEES_BUTTON}</h2>
         {employees.length === 0 ? (
-          <EmptyState message={MESSAGES.ADMIN.EMPTY_EMPLOYEES} />
+          <EmptyState
+            message={MESSAGES.ADMIN.EMPTY_EMPLOYEES}
+            action={
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  document
+                    .getElementById("admin-register")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
+              >
+                {MESSAGES.ADMIN.EMPTY_EMPLOYEES_ACTION}
+              </Button>
+            }
+          />
         ) : (
           <div className="cards-grid">
             {employees.map((employee) => (
@@ -162,6 +179,9 @@ export function AdminEmployeesPage() {
                 {employee.description ? (
                   <p className="employee-card__description">{employee.description}</p>
                 ) : null}
+                <Link to={buildRoute(ROUTES.ADMIN.EMPLOYEE_DETAIL, { employeeId: employee.id })}>
+                  <Button variant="secondary">{MESSAGES.ADMIN.EMPLOYEE_DETAIL_BUTTON}</Button>
+                </Link>
                 <Button variant="secondary" onClick={() => setScheduleEmployee(employee)}>
                   <IconClock size={16} />
                   {MESSAGES.TIMESLOT.GENERATE_BUTTON}

@@ -17,6 +17,7 @@ export const API_PATHS = {
     LIST: "/barbershops",
     BY_ID: (barbershopId: string) => `/barbershops/${barbershopId}`,
     CREATE: "/barbershops",
+    STATS: (barbershopId: string) => `/barbershops/${barbershopId}/stats`,
     APPOINTMENTS: (barbershopId: string) => `/barbershops/${barbershopId}/appointments`,
     EMPLOYEES: (barbershopId: string) => `/barbershops/${barbershopId}/employees`,
     EMPLOYEES_TIME_SLOTS: (barbershopId: string, employeeId: string) =>
@@ -36,5 +37,6 @@ export const API_PATHS = {
     PAY: (appointmentId: string) => `/appointments/${appointmentId}/pay`,
     CANCEL: (appointmentId: string) => `/appointments/${appointmentId}/cancel`,
     COMPLETE: (appointmentId: string) => `/appointments/${appointmentId}/complete`,
+    STATUS: (appointmentId: string) => `/appointments/${appointmentId}/status`,
   },
 } as const;

@@ -7,44 +7,64 @@ import { useAuth } from "@/features/auth/useAuth";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/lib/apiClient";
 import { locateCity } from "@/shared/lib/geo";
-import { Alert, Button, Input, IconMapPin } from "@/shared/ui";
+import { Alert, Button, ImageUpload, Input, IconMapPin, ScheduleEditor } from "@/shared/ui";
+import type { Barbershop } from "@/shared/types/api";
 import { clientApi } from "./api";
 import { barbershopSchema, type BarbershopFormValues } from "./validation";
 
 interface BarbershopFormProps {
-  onRegistered: () => void;
+  barbershop?: Barbershop;
+  onSuccess: () => void;
 }
 
-export function BarbershopForm({ onRegistered }: BarbershopFormProps) {
+export function BarbershopForm({ barbershop, onSuccess }: BarbershopFormProps) {
   const { setUser } = useAuth();
   const queryClient = useQueryClient();
   const [error, setError] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
+  const isEditing = barbershop !== undefined;
   const {
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<BarbershopFormValues>({
     resolver: zodResolver(barbershopSchema),
-    defaultValues: { profilePhoto: "" },
+    defaultValues: barbershop
+      ? {
+          name: barbershop.name,
+          address: barbershop.address,
+          city: barbershop.city,
+          schedule: barbershop.schedule,
+          profilePhoto: barbershop.profilePhoto ?? "",
+        }
+      : { profilePhoto: "", schedule: [] },
   });
+
+  const schedule = watch("schedule");
+  const profilePhoto = watch("profilePhoto");
 
   async function submitForm(values: BarbershopFormValues): Promise<void> {
     setError(null);
     try {
-      await clientApi.createBarbershop({
+      const input = {
         name: values.name,
         address: values.address,
         city: values.city,
-        weekSchedule: values.weekSchedule,
-        weekendSchedule: values.weekendSchedule,
+        schedule: values.schedule,
         ...(values.profilePhoto ? { profilePhoto: values.profilePhoto } : {}),
-      });
-      const freshUser = await authApi.me();
-      setUser(freshUser);
+      };
+      if (isEditing && barbershop) {
+        await clientApi.updateBarbershop(barbershop.id, input);
+      } else {
+        await clientApi.createBarbershop(input);
+        const freshUser = await authApi.me();
+        setUser(freshUser);
+      }
       await queryClient.invalidateQueries({ queryKey: ["barbershops"] });
-      onRegistered();
+      await queryClient.invalidateQueries({ queryKey: ["my-barbershop"] });
+      onSuccess();
     } catch (err) {
       setError(getErrorMessage(err));
     }
@@ -68,7 +88,9 @@ export function BarbershopForm({ onRegistered }: BarbershopFormProps) {
       className="form"
       onSubmit={(event) => void handleSubmit((values) => void submitForm(values))(event)}
     >
-      <h2 className="form__title">{MESSAGES.BARBERSHOP_FORM.TITLE}</h2>
+      <h2 className="form__title">
+        {isEditing ? MESSAGES.BARBERSHOP_FORM.EDIT_TITLE : MESSAGES.BARBERSHOP_FORM.TITLE}
+      </h2>
       {error ? <Alert variant="error">{error}</Alert> : null}
       <Input
         {...register("name")}
@@ -101,27 +123,20 @@ export function BarbershopForm({ onRegistered }: BarbershopFormProps) {
           </button>
         }
       />
-      <Input
-        {...register("weekSchedule")}
-        label={MESSAGES.BARBERSHOP_FORM.WEEK_LABEL}
-        placeholder={MESSAGES.BARBERSHOP_FORM.WEEK_PLACEHOLDER}
-        error={errors.weekSchedule?.message}
+      <ScheduleEditor
+        value={schedule}
+        onChange={(next) => setValue("schedule", next, { shouldValidate: true })}
+        error={errors.schedule?.message}
       />
-      <Input
-        {...register("weekendSchedule")}
-        label={MESSAGES.BARBERSHOP_FORM.WEEKEND_LABEL}
-        placeholder={MESSAGES.BARBERSHOP_FORM.WEEKEND_PLACEHOLDER}
-        error={errors.weekendSchedule?.message}
-      />
-      <Input
-        {...register("profilePhoto")}
+      <ImageUpload
         label={MESSAGES.BARBERSHOP_FORM.PHOTO_LABEL}
-        type="url"
-        placeholder={MESSAGES.BARBERSHOP_FORM.PHOTO_PLACEHOLDER}
+        value={profilePhoto}
+        onChange={(next) => setValue("profilePhoto", next, { shouldValidate: true })}
         error={errors.profilePhoto?.message}
+        previewAlt={MESSAGES.BARBERSHOP_FORM.PHOTO_LABEL}
       />
       <Button type="submit" fullWidth loading={isSubmitting}>
-        {MESSAGES.BARBERSHOP_FORM.SUBMIT_BUTTON}
+        {isEditing ? MESSAGES.BARBERSHOP_FORM.EDIT_SUBMIT : MESSAGES.BARBERSHOP_FORM.SUBMIT_BUTTON}
       </Button>
     </form>
   );

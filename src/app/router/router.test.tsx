@@ -21,6 +21,7 @@ const clientUser: User = {
   email: "client@test.com",
   phone: "555-0001",
   birthDate: null,
+  avatar: null,
   roles: [ROLES.USER],
 };
 

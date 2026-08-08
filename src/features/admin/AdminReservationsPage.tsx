@@ -1,11 +1,15 @@
+import { Link } from "react-router-dom";
 import { AppointmentsList } from "@/features/appointments/AppointmentsList";
 import {
   describeMutationError,
   useCancelAppointment,
+  useChangeAppointmentStatus,
   useCompleteAppointment,
 } from "@/features/appointments/hooks";
 import { PayControl } from "@/features/appointments/PayControl";
 import { MESSAGES } from "@/shared/constants/messages";
+import { ROUTES } from "@/shared/constants/routes";
+import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import { Alert, Button, ConfirmDialog, ErrorState, Loader } from "@/shared/ui";
 import type { Appointment, AppointmentStatus } from "@/shared/types/api";
@@ -17,6 +21,7 @@ export function AdminReservationsPage() {
   const myBarbershopQuery = useMyBarbershop();
   const cancelMutation = useCancelAppointment();
   const completeMutation = useCompleteAppointment();
+  const reopenMutation = useChangeAppointmentStatus();
   const [confirmTarget, setConfirmTarget] = useState<Appointment | null>(null);
 
   function handleConfirmCancel(): void {
@@ -26,21 +31,33 @@ export function AdminReservationsPage() {
   }
 
   function renderActions(appointment: Appointment): React.ReactNode {
-    if (appointment.status !== "PENDING") return null;
+    if (appointment.status === "PENDING") {
+      return (
+        <>
+          {!appointment.paid ? (
+            <PayControl appointmentId={appointment.id} paymentMethod={appointment.paymentMethod} />
+          ) : null}
+          <Button
+            variant="secondary"
+            loading={completeMutation.isPending}
+            onClick={() => completeMutation.mutate(appointment.id)}
+          >
+            {MESSAGES.APPOINTMENTS.COMPLETE_BUTTON}
+          </Button>
+          <Button variant="danger" onClick={() => setConfirmTarget(appointment)}>
+            {MESSAGES.APPOINTMENTS.CANCEL_BUTTON}
+          </Button>
+        </>
+      );
+    }
     return (
-      <>
-        {!appointment.paid ? <PayControl appointmentId={appointment.id} /> : null}
-        <Button
-          variant="secondary"
-          loading={completeMutation.isPending}
-          onClick={() => completeMutation.mutate(appointment.id)}
-        >
-          {MESSAGES.APPOINTMENTS.COMPLETE_BUTTON}
-        </Button>
-        <Button variant="danger" onClick={() => setConfirmTarget(appointment)}>
-          {MESSAGES.APPOINTMENTS.CANCEL_BUTTON}
-        </Button>
-      </>
+      <Button
+        variant="secondary"
+        loading={reopenMutation.isPending}
+        onClick={() => reopenMutation.mutate({ appointmentId: appointment.id, status: "PENDING" })}
+      >
+        {MESSAGES.APPOINTMENTS.REOPEN_BUTTON}
+      </Button>
     );
   }
 
@@ -71,6 +88,23 @@ export function AdminReservationsPage() {
           </>
         }
         renderActions={renderActions}
+        showClient
+        renderClientName={(client) => (
+          <Link
+            className="appointment-card__link"
+            to={buildRoute(ROUTES.ADMIN.CLIENT_DETAIL, { userId: client.id })}
+          >
+            {client.name}
+          </Link>
+        )}
+        renderEmployeeName={(employee) => (
+          <Link
+            className="appointment-card__link"
+            to={buildRoute(ROUTES.ADMIN.EMPLOYEE_DETAIL, { employeeId: employee.id })}
+          >
+            {employee.user.name}
+          </Link>
+        )}
       />
       <ConfirmDialog
         open={confirmTarget !== null}

@@ -2,23 +2,38 @@ import type { ReactNode } from "react";
 import { MESSAGES } from "@/shared/constants/messages";
 import { formatDateTime, formatPrice } from "@/shared/lib/format";
 import { Badge } from "@/shared/ui";
-import type { Appointment } from "@/shared/types/api";
+import type { Appointment, User } from "@/shared/types/api";
 import { appointmentTotal, APPOINTMENT_STATUS_LABELS } from "./api";
 
 interface AppointmentCardProps {
   appointment: Appointment;
   actions?: ReactNode;
+  showClient?: boolean | undefined;
+  renderClientName?: ((client: User) => ReactNode) | undefined;
+  renderEmployeeName?: ((employee: Appointment["employee"], name: string) => ReactNode) | undefined;
 }
 
-export function AppointmentCard({ appointment, actions }: AppointmentCardProps) {
+export function AppointmentCard({
+  appointment,
+  actions,
+  showClient = false,
+  renderClientName = (client) => <>{client.name}</>,
+  renderEmployeeName = (_employee, name) => <>{name}</>,
+}: AppointmentCardProps) {
   return (
     <article className="appointment-card">
       <header className="appointment-card__header">
         <div className="appointment-card__headings">
           <h3 className="appointment-card__barbershop">{appointment.barbershop.name}</h3>
           <p className="appointment-card__employee">
-            {MESSAGES.APPOINTMENTS.EMPLOYEE_LABEL}: {appointment.employee.user.name}
+            {MESSAGES.APPOINTMENTS.EMPLOYEE_LABEL}:{" "}
+            {renderEmployeeName(appointment.employee, appointment.employee.user.name)}
           </p>
+          {showClient ? (
+            <p className="appointment-card__client">
+              {MESSAGES.APPOINTMENTS.CLIENT_LABEL}: {renderClientName(appointment.client)}
+            </p>
+          ) : null}
         </div>
         <div className="appointment-card__badges">
           <Badge variant={appointment.status}>

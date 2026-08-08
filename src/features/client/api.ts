@@ -2,11 +2,14 @@ import { API_PATHS } from "@/shared/constants/api";
 import { apiClient } from "@/shared/lib/apiClient";
 import type {
   ApiData,
+  ApiMessageResponse,
   Barbershop,
+  BarbershopStats,
   CreateBarbershopInput,
   Employee,
   ScheduleDay,
   Service,
+  UpdateBarbershopInput,
 } from "@/shared/types/api";
 
 export const clientApi = {
@@ -26,6 +29,25 @@ export const clientApi = {
 
   async createBarbershop(input: CreateBarbershopInput): Promise<Barbershop> {
     const response = await apiClient.post<ApiData<Barbershop>>(API_PATHS.BARBERSHOPS.CREATE, input);
+    return response.data.data;
+  },
+
+  async updateBarbershop(barbershopId: string, input: UpdateBarbershopInput): Promise<Barbershop> {
+    const response = await apiClient.patch<ApiData<Barbershop>>(
+      API_PATHS.BARBERSHOPS.BY_ID(barbershopId),
+      input,
+    );
+    return response.data.data;
+  },
+
+  async deleteBarbershop(barbershopId: string): Promise<void> {
+    await apiClient.delete<ApiMessageResponse>(API_PATHS.BARBERSHOPS.BY_ID(barbershopId));
+  },
+
+  async getBarbershopStats(barbershopId: string): Promise<BarbershopStats> {
+    const response = await apiClient.get<ApiData<BarbershopStats>>(
+      API_PATHS.BARBERSHOPS.STATS(barbershopId),
+    );
     return response.data.data;
   },
 

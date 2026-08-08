@@ -10,6 +10,7 @@ export interface User {
   email: string;
   phone: string;
   birthDate: string | null;
+  avatar: string | null;
   roles: Role[];
 }
 
@@ -21,11 +22,18 @@ export interface Service {
   image: string | null;
 }
 
+export interface ScheduleDayRange {
+  day: number;
+  open: string;
+  close: string;
+}
+
 export interface Barbershop {
   id: string;
   name: string;
   address: string;
   city: string;
+  schedule: ScheduleDayRange[];
   weekSchedule: string;
   weekendSchedule: string;
   profilePhoto: string | null;
@@ -78,6 +86,8 @@ export interface Appointment {
   };
   status: AppointmentStatus;
   paid: boolean;
+  paymentMethod: PaymentMethod;
+  durationMinutes: number;
   scheduledFor: string;
   timeSlot: TimeSlot | null;
   services: AppointmentService[];
@@ -111,9 +121,23 @@ export interface CreateBarbershopInput {
   name: string;
   address: string;
   city: string;
-  weekSchedule: string;
-  weekendSchedule: string;
+  schedule: ScheduleDayRange[];
   profilePhoto?: string;
+}
+
+export interface UpdateBarbershopInput {
+  name?: string;
+  address?: string;
+  city?: string;
+  schedule?: ScheduleDayRange[];
+  profilePhoto?: string;
+}
+
+export interface BarbershopStats {
+  total: number;
+  pending: number;
+  completed: number;
+  cancelled: number;
 }
 
 export type SlotDurationMinutes = 15 | 30 | 45 | 60;
@@ -145,6 +169,15 @@ export interface CreateAppointmentInput {
   barbershopId: string;
   serviceIds: string[];
   timeSlotId: string;
+  paymentMethod?: PaymentMethod;
+}
+
+export interface UpdateAppointmentStatusInput {
+  status: AppointmentStatus;
+}
+
+export interface UpdateProfileInput {
+  avatar: string;
 }
 
 export interface ApiData<T> {

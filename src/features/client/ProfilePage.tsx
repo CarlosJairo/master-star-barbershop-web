@@ -1,26 +1,29 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { authApi } from "@/features/auth/api";
 import { useAuth } from "@/features/auth/useAuth";
 import { usersApi } from "@/features/users/api";
 import { MESSAGES } from "@/shared/constants/messages";
-import { ROLE_LABELS, ROLES } from "@/shared/constants/roles";
+import { ROLES } from "@/shared/constants/roles";
 import { ROUTES } from "@/shared/constants/routes";
 import { hasRole } from "@/shared/lib/auth";
 import { getErrorMessage } from "@/shared/lib/apiClient";
-import { formatDate } from "@/shared/lib/format";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
-import { Alert, Badge, Button, ConfirmDialog, Loader } from "@/shared/ui";
+import { Alert, Button, ConfirmDialog, ImageUpload, Loader, UserInfoCard } from "@/shared/ui";
 import { clientApi } from "./api";
 import { BarbershopForm } from "./BarbershopForm";
 
 export function ProfilePage() {
-  const { user, logout } = useAuth();
+  const { user, setUser, logout } = useAuth();
   const navigate = useNavigate();
   const [registered, setRegistered] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [avatarValue, setAvatarValue] = useState(user?.avatar ?? "");
+  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [savingAvatar, setSavingAvatar] = useState(false);
 
   const barbershopsQuery = useQuery({
     queryKey: queryKeys.barbershops,
@@ -46,33 +49,40 @@ export function ProfilePage() {
     }
   }
 
+  async function handleSaveAvatar(): Promise<void> {
+    setAvatarError(null);
+    setSavingAvatar(true);
+    try {
+      await usersApi.updateProfile(currentUser.id, { avatar: avatarValue });
+      const freshUser = await authApi.me();
+      setUser(freshUser);
+    } catch (err) {
+      setAvatarError(getErrorMessage(err));
+    } finally {
+      setSavingAvatar(false);
+    }
+  }
+
   return (
     <section className="page">
       <h1 className="page__title">{MESSAGES.PROFILE.TITLE}</h1>
 
       <div className="profile">
         <div className="profile__panel">
-          <div className="profile__avatar" aria-hidden="true">
-            {user.name.charAt(0).toUpperCase()}
+          <UserInfoCard user={currentUser} />
+          <div className="profile__avatar-form">
+            <ImageUpload
+              label={MESSAGES.PROFILE.AVATAR_LABEL}
+              value={avatarValue}
+              onChange={setAvatarValue}
+              error={avatarError ?? undefined}
+              previewAlt={currentUser.name}
+            />
+            <Button onClick={() => void handleSaveAvatar()} loading={savingAvatar}>
+              {MESSAGES.PROFILE.AVATAR_SAVE_BUTTON}
+            </Button>
           </div>
-          <h2 className="profile__name">{user.name}</h2>
-          <p className="profile__email">{user.email}</p>
-          {user.birthDate ? (
-            <p className="profile__line">
-              {MESSAGES.AUTH.BIRTH_DATE_LABEL}: {formatDate(user.birthDate)}
-            </p>
-          ) : null}
-          <p className="profile__line">
-            {MESSAGES.AUTH.PHONE_LABEL}: {user.phone}
-          </p>
-          <div className="profile__roles">
-            {user.roles.map((role) => (
-              <Badge key={role} variant="default">
-                {ROLE_LABELS[role]}
-              </Badge>
-            ))}
-          </div>
-          {hasRole(user, ROLES.ADMIN) ? (
+          {hasRole(currentUser, ROLES.ADMIN) ? (
             <>
               {deleteError ? <Alert variant="error">{deleteError}</Alert> : null}
               <Button variant="danger" onClick={() => setConfirmDelete(true)}>
@@ -103,7 +113,7 @@ export function ProfilePage() {
           ) : registered ? (
             <Alert variant="success">{MESSAGES.BARBERSHOP_FORM.SUCCESS}</Alert>
           ) : (
-            <BarbershopForm onRegistered={() => setRegistered(true)} />
+            <BarbershopForm onSuccess={() => setRegistered(true)} />
           )}
         </div>
       </div>

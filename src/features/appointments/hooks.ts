@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { QueryClient } from "@tanstack/react-query";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/lib/apiClient";
-import type { PaymentMethod } from "@/shared/types/api";
+import type { AppointmentStatus, PaymentMethod } from "@/shared/types/api";
 import { appointmentApi } from "./api";
 
 async function invalidateAppointments(queryClient: QueryClient): Promise<void> {
@@ -23,10 +23,21 @@ export function usePayAppointment() {
   });
 }
 
+export function useChangeAppointmentStatus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ appointmentId, status }: { appointmentId: string; status: AppointmentStatus }) =>
+      appointmentApi.changeStatus(appointmentId, status),
+    onSuccess: () => {
+      void invalidateAppointments(queryClient);
+    },
+  });
+}
+
 export function useCancelAppointment() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (appointmentId: string) => appointmentApi.cancel(appointmentId),
+    mutationFn: (appointmentId: string) => appointmentApi.changeStatus(appointmentId, "CANCELLED"),
     onSuccess: () => {
       void invalidateAppointments(queryClient);
     },
@@ -36,7 +47,7 @@ export function useCancelAppointment() {
 export function useCompleteAppointment() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (appointmentId: string) => appointmentApi.complete(appointmentId),
+    mutationFn: (appointmentId: string) => appointmentApi.changeStatus(appointmentId, "COMPLETED"),
     onSuccess: () => {
       void invalidateAppointments(queryClient);
     },

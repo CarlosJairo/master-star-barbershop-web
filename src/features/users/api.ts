@@ -1,6 +1,12 @@
 import { API_PATHS } from "@/shared/constants/api";
 import { apiClient } from "@/shared/lib/apiClient";
-import type { ApiData, ApiMessageResponse, Role, User } from "@/shared/types/api";
+import type {
+  ApiData,
+  ApiMessageResponse,
+  Role,
+  UpdateProfileInput,
+  User,
+} from "@/shared/types/api";
 
 export const usersApi = {
   async list(params: { role?: Role; search?: string } = {}): Promise<User[]> {
@@ -11,6 +17,16 @@ export const usersApi = {
     const response = await apiClient.get<ApiData<User[]>>(
       qs ? `${API_PATHS.USERS.LIST}?${qs}` : API_PATHS.USERS.LIST,
     );
+    return response.data.data;
+  },
+
+  async get(userId: string): Promise<User> {
+    const response = await apiClient.get<ApiData<User>>(API_PATHS.USERS.BY_ID(userId));
+    return response.data.data;
+  },
+
+  async updateProfile(userId: string, input: UpdateProfileInput): Promise<User> {
+    const response = await apiClient.patch<ApiData<User>>(API_PATHS.USERS.BY_ID(userId), input);
     return response.data.data;
   },
 

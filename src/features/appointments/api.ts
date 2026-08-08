@@ -44,16 +44,10 @@ export const appointmentApi = {
     return response.data.data;
   },
 
-  async cancel(appointmentId: string): Promise<Appointment> {
-    const response = await apiClient.put<ApiData<Appointment>>(
-      API_PATHS.APPOINTMENTS.CANCEL(appointmentId),
-    );
-    return response.data.data;
-  },
-
-  async complete(appointmentId: string): Promise<Appointment> {
-    const response = await apiClient.put<ApiData<Appointment>>(
-      API_PATHS.APPOINTMENTS.COMPLETE(appointmentId),
+  async changeStatus(appointmentId: string, status: AppointmentStatus): Promise<Appointment> {
+    const response = await apiClient.patch<ApiData<Appointment>>(
+      API_PATHS.APPOINTMENTS.STATUS(appointmentId),
+      { status },
     );
     return response.data.data;
   },

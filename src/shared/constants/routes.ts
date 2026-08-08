@@ -13,6 +13,11 @@ export const ROUTES = {
     HOME: "/admin",
     RESERVATIONS: "/admin/reservaciones",
     EMPLOYEES: "/admin/empleados",
+    EMPLOYEE_DETAIL: "/admin/empleados/:employeeId",
+    CLIENT_DETAIL: "/admin/clientes/:userId",
+    BARBERSHOP: "/admin/peluqueria",
+    BARBERSHOP_DETAIL: "/admin/peluqueria/:barbershopId",
+    BARBERSHOP_EDIT: "/admin/peluqueria/:barbershopId/editar",
   },
   EMPLOYEE: {
     HOME: "/empleado",

@@ -22,7 +22,9 @@ export function AppointmentsPage() {
     if (appointment.status !== "PENDING") return null;
     return (
       <>
-        {!appointment.paid ? <PayControl appointmentId={appointment.id} /> : null}
+        {!appointment.paid ? (
+          <PayControl appointmentId={appointment.id} paymentMethod={appointment.paymentMethod} />
+        ) : null}
         <Button
           variant="danger"
           loading={cancelMutation.isPending}
