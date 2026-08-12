@@ -1,3 +1,4 @@
+/* ===== Primitivas de página (compartidas) ===== */
 .page {
   max-width: 75rem;
   margin: 0 auto;
@@ -29,7 +30,7 @@
   width: 100%;
   max-width: 30rem;
   padding: 0.625rem 0.875rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-strong);
   border-radius: 999px;
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
@@ -41,48 +42,7 @@
   outline-offset: 1px;
 }
 
-/* ===== Hero del cliente ===== */
-.client-home {
-  min-height: calc(100vh - 4rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, rgb(190 22 32 / 0.07), rgb(190 22 32 / 0.02));
-  padding: var(--spacing-8);
-}
-
-.client-home__hero {
-  text-align: center;
-  max-width: 40rem;
-}
-
-.client-home__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 6rem;
-  height: 6rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
-  margin-bottom: var(--spacing-6);
-}
-
-.client-home__title {
-  font-family: var(--font-family-base);
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: var(--spacing-4);
-}
-
-.client-home__subtitle {
-  font-size: var(--font-size-lg);
-  color: var(--color-text-muted);
-  margin-bottom: var(--spacing-8);
-}
-
-/* ===== Grid de tarjetas ===== */
+/* ===== Grid de tarjetas (compartido) ===== */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
@@ -95,115 +55,7 @@
   gap: var(--spacing-6);
 }
 
-/* ===== Tarjeta de peluquería ===== */
-.barbershop-card {
-  background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-}
-
-.barbershop-card__photo {
-  height: 9rem;
-  width: 100%;
-  object-fit: cover;
-}
-
-.barbershop-card__photo--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
-}
-
-.barbershop-card__body {
-  padding: var(--spacing-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2);
-  flex: 1;
-}
-
-.barbershop-card__name {
-  font-size: var(--font-size-lg);
-  color: var(--color-text);
-  margin-bottom: var(--spacing-2);
-}
-
-.barbershop-card__line {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
-.barbershop-card__body .btn {
-  margin-top: auto;
-  align-self: flex-start;
-}
-
-.barbershop-card__actions {
-  margin-top: auto;
-  display: flex;
-  gap: var(--spacing-2);
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.barbershop-card__actions .btn {
-  margin-top: 0;
-  align-self: auto;
-}
-
-/* ===== Tarjeta de empleado ===== */
-.employee-card {
-  background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  padding: var(--spacing-6);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-2);
-}
-
-.employee-card__avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
-  margin-bottom: var(--spacing-2);
-}
-
-.employee-card__name {
-  font-size: var(--font-size-lg);
-  color: var(--color-text);
-}
-
-.employee-card__specialty {
-  font-weight: 600;
-  color: var(--color-secondary);
-}
-
-.employee-card__description {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
-.employee-card .btn {
-  margin-top: var(--spacing-4);
-}
-
-/* ===== Filtros ===== */
+/* ===== Filtros (compartidos: lista de peluquerías y de citas) ===== */
 .filters {
   display: flex;
   gap: var(--spacing-2);
@@ -225,7 +77,7 @@
 
 .filters__button {
   padding: 0.5rem 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-strong);
   border-radius: 999px;
   background-color: var(--color-surface);
   color: var(--color-text);
@@ -241,207 +93,24 @@
   color: var(--color-text-inverse);
 }
 
-/* ===== Horarios ===== */
-.schedule {
+/* ===== Formularios (compartido) ===== */
+.form {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
 }
 
-.schedule__section {
-  background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  padding: var(--spacing-6);
-}
-
-.schedule__heading {
+.form__title {
   font-size: var(--font-size-lg);
   color: var(--color-text);
   margin-bottom: var(--spacing-4);
 }
 
-.schedule__services {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: var(--spacing-3);
+.form .btn {
+  margin-top: var(--spacing-2);
 }
 
-.schedule__service {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-1);
-  padding: var(--spacing-4);
-  border: 2px solid #e5e7eb;
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  cursor: pointer;
-  text-align: left;
-  font-family: var(--font-family-base);
-  transition: border-color 0.15s ease;
-}
-
-.schedule__service--selected {
-  border-color: var(--color-secondary);
-  background-color: rgb(0 75 173 / 0.06);
-}
-
-.schedule__service-name {
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.schedule__service-price {
-  color: var(--color-secondary);
-  font-weight: 600;
-}
-
-.schedule__days {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: var(--spacing-4);
-}
-
-.schedule__day-strip {
-  display: flex;
-  gap: var(--spacing-2);
-  overflow-x: auto;
-  padding-bottom: var(--spacing-2);
-}
-
-.schedule__day-pill {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.125rem;
-  min-width: 4rem;
-  padding: var(--spacing-2) var(--spacing-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  font-family: var(--font-family-base);
-  cursor: pointer;
-}
-
-.schedule__day-pill:hover {
-  border-color: var(--color-secondary);
-}
-
-.schedule__day-pill--selected {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
-}
-
-.schedule__day-pill-weekday {
-  font-size: var(--font-size-sm);
-  text-transform: capitalize;
-}
-
-.schedule__day-pill-number {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.schedule__day-pill-month {
-  font-size: var(--font-size-sm);
-  text-transform: capitalize;
-}
-
-.schedule__groups {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-4);
-}
-
-.schedule__group-title {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--color-text-muted);
-  margin-bottom: var(--spacing-2);
-  text-transform: capitalize;
-}
-
-.schedule__summary-line {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
-.schedule__day {
-  padding: var(--spacing-4);
-  border: 1px solid #e5e7eb;
-  border-radius: var(--radius-md);
-}
-
-.schedule__day-title {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: var(--spacing-3);
-  text-transform: capitalize;
-}
-
-.schedule__slots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
-}
-
-.schedule__slot {
-  padding: 0.375rem 0.75rem;
-  border: 1px solid var(--color-secondary);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  color: var(--color-secondary);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.schedule__slot--selected {
-  background-color: var(--color-secondary);
-  color: var(--color-text-inverse);
-}
-
-.schedule__slot--taken {
-  border-color: #d1d5db;
-  color: var(--color-text-muted);
-  background-color: #f3f4f6;
-  cursor: not-allowed;
-  text-decoration: line-through;
-}
-
-.schedule__summary {
-  background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  padding: var(--spacing-6);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--spacing-3);
-}
-
-.schedule__total {
-  font-size: var(--font-size-lg);
-  color: var(--color-text);
-}
-
-.schedule__total strong {
-  color: var(--color-primary);
-  margin-left: var(--spacing-2);
-}
-
-.schedule__success {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--spacing-4);
-}
-
-/* ===== Perfil ===== */
+/* ===== Perfil / detalle de usuario (compartido: perfil, admin y UserInfoCard) ===== */
 .profile {
   display: grid;
   grid-template-columns: minmax(16rem, 22rem) 1fr;
@@ -522,24 +191,7 @@
   margin-bottom: var(--spacing-2);
 }
 
-/* ===== Formularios ===== */
-.form {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.form__title {
-  font-size: var(--font-size-lg);
-  color: var(--color-text);
-  margin-bottom: var(--spacing-4);
-}
-
-.form .btn {
-  margin-top: var(--spacing-2);
-}
-
-/* ===== Paneles (admin / empleado) ===== */
+/* ===== Paneles de inicio (compartidos: admin y empleado) ===== */
 .panel-hero {
   text-align: center;
   background: var(--color-primary);
@@ -605,133 +257,4 @@
 .panel-card__title {
   color: var(--color-text);
   font-size: var(--font-size-lg);
-}
-
-/* ===== Sección admin ===== */
-.admin-section {
-  background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  padding: var(--spacing-6);
-  margin-bottom: var(--spacing-6);
-}
-
-.admin-section__title {
-  font-size: var(--font-size-lg);
-  color: var(--color-text);
-  margin-bottom: var(--spacing-4);
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-3);
-  margin-bottom: var(--spacing-4);
-}
-
-@media (min-width: 640px) {
-  .stats-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.stat-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-1);
-  padding: var(--spacing-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-}
-
-.stat-card__value {
-  font-size: var(--font-size-2xl);
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.stat-card__label {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
-.admin-search {
-  margin-bottom: var(--spacing-4);
-}
-
-.admin-results__list {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2);
-}
-
-.admin-results__item {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-3);
-  padding: var(--spacing-3);
-  border: 1px solid #e5e7eb;
-  border-radius: var(--radius-md);
-}
-
-.admin-results__item div {
-  flex: 1;
-}
-
-.admin-results__empty {
-  color: var(--color-text-muted);
-}
-
-.employee-form__client {
-  padding: var(--spacing-3);
-  background-color: var(--color-surface-muted);
-  border-radius: var(--radius-md);
-  color: var(--color-text);
-  margin-bottom: var(--spacing-4);
-}
-
-.employee-form__services {
-  margin: var(--spacing-2) 0 var(--spacing-4);
-}
-
-.employee-form__actions {
-  display: flex;
-  gap: var(--spacing-2);
-  margin-top: var(--spacing-2);
-}
-
-/* ===== Página no encontrada ===== */
-.not-found {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-4);
-  padding: var(--spacing-8);
-  text-align: center;
-}
-
-.not-found__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
-}
-
-.not-found__title {
-  font-size: var(--font-size-2xl);
-  color: var(--color-text);
-}
-
-.not-found__message {
-  color: var(--color-text-muted);
-  margin-bottom: var(--spacing-2);
 }

@@ -5,7 +5,6 @@ export const MESSAGES = {
   PAGE_NOT_FOUND_ACTION: "Volver al inicio",
   GENERIC_ERROR: "Error inesperado",
   LOADING: "Cargando…",
-  SAVING: "Guardando…",
   BACK: "Volver",
   RETRY: "Reintentar",
   EMPTY: "Sin información",
@@ -76,11 +75,8 @@ export const MESSAGES = {
     ],
     HAVE_ACCOUNT: "¿Ya tienes cuenta?",
     LOGIN_LINK: "Ingresa aquí",
-    LOGIN_SUCCESS: "Bienvenido de nuevo",
-    REGISTER_SUCCESS: "Cuenta creada correctamente",
     LOGOUT_BUTTON: "Cerrar sesión",
     PASSWORD_MISMATCH: "Las contraseñas no coinciden",
-    UNAUTHORIZED: "Tu sesión expiró. Inicia sesión nuevamente",
   },
 
   NAV: {
@@ -109,7 +105,6 @@ export const MESSAGES = {
     NONE_MATCH_CITY: "No se encontraron peluquerías en esa ciudad",
     SCHEDULE_WEEK: "Horario semana",
     SCHEDULE_WEEKEND: "Horario fin de semana",
-    CLOSED: "Cerrado",
     ADDRESS: "Dirección",
     VIEW_EMPLOYEES: "Ver empleados",
   },
@@ -119,7 +114,6 @@ export const MESSAGES = {
     NONE: "Esta peluquería aún no tiene empleados.",
     SPECIALTY: "Especialidad",
     SELECT_BUTTON: "Ver horarios",
-    DESCRIBES: "Describe tus servicios",
   },
 
   SCHEDULE: {
@@ -127,7 +121,6 @@ export const MESSAGES = {
     SELECT_SERVICES: "Selecciona los servicios",
     SELECT_DAY: "Selecciona un día",
     SELECT_SLOT: "Selecciona un horario",
-    SELECT_EMPLOYEE_HINT: "Selecciona el horario que prefieras",
     NO_SLOTS: "Este empleado no tiene horarios disponibles",
     NO_AVAILABLE_DAY: "Sin horarios este día",
     MORNING: "Mañana",
@@ -169,8 +162,6 @@ export const MESSAGES = {
     CASH: "Efectivo",
     CARD: "Tarjeta",
     TRANSFER: "Transferencia",
-    CONFIRM_BUTTON: "Confirmar pago",
-    CONFIRM_CONFIRM: "¿Confirmar el pago de esta cita?",
     CASH_NOTE: "Se cobra en efectivo en el local",
   },
 
@@ -199,7 +190,6 @@ export const MESSAGES = {
     CITY_PLACEHOLDER: "Bogotá",
     CITY_LOCATE_BUTTON: "Usar mi ubicación",
     SCHEDULE_LABEL: "Horario de atención",
-    SCHEDULE_DAY_LABEL: "Día",
     SCHEDULE_OPEN_LABEL: "Abre",
     SCHEDULE_CLOSE_LABEL: "Cierra",
     SCHEDULE_ENABLED_LABEL: "Atiende",
@@ -253,7 +243,6 @@ export const MESSAGES = {
     DELETE_BARBERSHOP_BUTTON: "Eliminar peluquería",
     DELETE_BARBERSHOP_CONFIRM:
       "¿Seguro que deseas eliminar esta peluquería? Se eliminarán también sus empleados. Esta acción es irreversible",
-    DELETE_BARBERSHOP_SUCCESS: "Peluquería eliminada correctamente",
     BARBERSHOP_DETAIL_TITLE: "Detalle de la peluquería",
     CLIENT_DETAIL_TITLE: "Detalle del cliente",
     EMPLOYEE_DETAIL_TITLE: "Detalle del empleado",

@@ -108,26 +108,15 @@
   gap: var(--spacing-2);
 }
 
-.pay-control__label {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--color-text);
-}
-
 .pay-control__row {
   display: flex;
   gap: var(--spacing-2);
-  align-items: center;
+  align-items: flex-end;
 }
 
-.pay-control__select {
-  padding: 0.5rem 0.625rem;
-  border: 1px solid #d1d5db;
-  border-radius: var(--radius-md);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-base);
-  background-color: var(--color-surface);
-  color: var(--color-text);
+.pay-control__row .field {
+  margin-bottom: 0;
+  min-width: 12rem;
 }
 
 .pay-control__note {

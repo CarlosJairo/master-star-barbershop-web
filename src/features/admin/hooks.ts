@@ -1,21 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { clientApi } from "@/features/client/api";
-import { useAuth } from "@/features/auth/useAuth";
 import { usersApi } from "@/features/users/api";
 import { queryKeys } from "@/shared/lib/queryKeys";
-import type { Barbershop } from "@/shared/types/api";
+import { useMyBarbershop } from "@/shared/hooks";
 
-export function useMyBarbershop() {
-  const { user } = useAuth();
-  return useQuery({
-    queryKey: queryKeys.myBarbershop(user?.id ?? ""),
-    queryFn: async (): Promise<Barbershop | null> => {
-      const all = await clientApi.listBarbershops();
-      return all.find((barbershop) => barbershop.ownerId === user?.id) ?? null;
-    },
-    enabled: user !== null,
-  });
-}
+export { useMyBarbershop };
 
 export function useBarbershopStats(barbershopId: string | undefined) {
   return useQuery({
@@ -54,8 +43,8 @@ export function useDeleteBarbershop() {
   return useMutation({
     mutationFn: (barbershopId: string) => clientApi.deleteBarbershop(barbershopId),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["barbershops"] });
-      void queryClient.invalidateQueries({ queryKey: ["my-barbershop"] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.barbershops });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.myBarbershopPrefix });
     },
   });
 }

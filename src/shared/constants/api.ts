@@ -11,7 +11,6 @@ export const API_PATHS = {
   USERS: {
     LIST: "/users",
     BY_ID: (userId: string) => `/users/${userId}`,
-    DELETE: (userId: string) => `/users/${userId}`,
   },
   BARBERSHOPS: {
     LIST: "/barbershops",
@@ -33,8 +32,6 @@ export const API_PATHS = {
     LIST: "/appointments",
     CREATE: "/appointments",
     PAY: (appointmentId: string) => `/appointments/${appointmentId}/pay`,
-    CANCEL: (appointmentId: string) => `/appointments/${appointmentId}/cancel`,
-    COMPLETE: (appointmentId: string) => `/appointments/${appointmentId}/complete`,
     STATUS: (appointmentId: string) => `/appointments/${appointmentId}/status`,
   },
 } as const;

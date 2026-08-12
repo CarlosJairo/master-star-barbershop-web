@@ -17,15 +17,6 @@ function base({ size = 20, ...props }: IconProps) {
   };
 }
 
-export function IconHome(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-      <polyline points="9 22 9 12 15 12 15 22" />
-    </svg>
-  );
-}
-
 export function IconScissors(props: IconProps) {
   return (
     <svg {...base(props)}>
@@ -68,15 +59,6 @@ export function IconLogout(props: IconProps) {
   );
 }
 
-export function IconSearch(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <circle cx="11" cy="11" r="8" />
-      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-    </svg>
-  );
-}
-
 export function IconClock(props: IconProps) {
   return (
     <svg {...base(props)}>
@@ -91,14 +73,6 @@ export function IconMapPin(props: IconProps) {
     <svg {...base(props)}>
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
       <circle cx="12" cy="10" r="3" />
-    </svg>
-  );
-}
-
-export function IconPhone(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
     </svg>
   );
 }
@@ -120,28 +94,11 @@ export function IconX(props: IconProps) {
   );
 }
 
-export function IconPlus(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <line x1="12" y1="5" x2="12" y2="19" />
-      <line x1="5" y1="12" x2="19" y2="12" />
-    </svg>
-  );
-}
-
 export function IconArrowLeft(props: IconProps) {
   return (
     <svg {...base(props)}>
       <line x1="19" y1="12" x2="5" y2="12" />
       <polyline points="12 19 5 12 12 5" />
-    </svg>
-  );
-}
-
-export function IconStar(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
     </svg>
   );
 }
@@ -181,15 +138,6 @@ export function IconMenu(props: IconProps) {
       <line x1="3" y1="6" x2="21" y2="6" />
       <line x1="3" y1="12" x2="21" y2="12" />
       <line x1="3" y1="18" x2="21" y2="18" />
-    </svg>
-  );
-}
-
-export function IconTrash(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <polyline points="3 6 5 6 21 6" />
-      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
     </svg>
   );
 }

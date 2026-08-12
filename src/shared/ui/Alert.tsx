@@ -9,7 +9,7 @@ interface AlertProps {
 
 export function Alert({ variant, children }: AlertProps) {
   return (
-    <div className={`alert alert--${variant}`} role="status">
+    <div className={`alert alert--${variant}`} role={variant === "error" ? "alert" : "status"}>
       {children}
     </div>
   );

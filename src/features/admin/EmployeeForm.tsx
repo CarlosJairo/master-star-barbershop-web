@@ -4,7 +4,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/lib/apiClient";
-import { Alert, Button, Input } from "@/shared/ui";
+import { queryKeys } from "@/shared/lib/queryKeys";
+import { Alert, Button, Input, ServicePicker } from "@/shared/ui";
 import type { Service, User } from "@/shared/types/api";
 import { adminApi } from "./api";
 import { employeeSchema, type EmployeeFormValues } from "./validation";
@@ -66,7 +67,7 @@ export function EmployeeForm({
         ...(values.emergencyContact ? { emergencyContact: values.emergencyContact } : {}),
         serviceIds: values.serviceIds,
       });
-      await queryClient.invalidateQueries({ queryKey: ["barbershops"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.barbershops });
       onSuccess();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -116,24 +117,12 @@ export function EmployeeForm({
 
       <div className="employee-form__services">
         <p className="field__label">{MESSAGES.ADMIN.EMPLOYEE_FORM.SERVICES_LABEL}</p>
-        <div className="schedule__services">
-          {services.map((service) => {
-            const selected = selectedServiceIds.includes(service.id);
-            return (
-              <button
-                key={service.id}
-                type="button"
-                className={["schedule__service", selected ? "schedule__service--selected" : ""]
-                  .filter(Boolean)
-                  .join(" ")}
-                onClick={() => toggleService(service.id)}
-                aria-pressed={selected}
-              >
-                <span className="schedule__service-name">{service.name}</span>
-              </button>
-            );
-          })}
-        </div>
+        <ServicePicker
+          services={services}
+          selectedIds={selectedServiceIds}
+          onToggle={toggleService}
+          showPrice={false}
+        />
         {errors.serviceIds?.message ? (
           <p className="field__error">{errors.serviceIds.message}</p>
         ) : null}

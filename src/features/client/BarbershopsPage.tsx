@@ -3,19 +3,17 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { MESSAGES } from "@/shared/constants/messages";
 import { ROUTES } from "@/shared/constants/routes";
-import { getErrorMessage } from "@/shared/lib/apiClient";
 import { findCityMatch, normalizeCity } from "@/shared/lib/cities";
-import { locateCity } from "@/shared/lib/geo";
+import { useLocateCity } from "@/shared/hooks";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import {
   Alert,
+  BarbershopCard,
   Button,
   EmptyState,
   ErrorState,
-  IconClock,
   IconMapPin,
-  IconScissors,
   Loader,
   Select,
 } from "@/shared/ui";
@@ -24,8 +22,7 @@ import { clientApi } from "./api";
 export function BarbershopsPage() {
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("");
-  const [locating, setLocating] = useState(false);
-  const [locateError, setLocateError] = useState<string | null>(null);
+  const { locating, error: locateError, locate } = useLocateCity();
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: queryKeys.barbershops,
     queryFn: () => clientApi.listBarbershops(),
@@ -49,18 +46,11 @@ export function BarbershopsPage() {
   }, [data, search, city]);
 
   async function handleLocate(): Promise<void> {
-    setLocateError(null);
-    setLocating(true);
-    try {
-      const locatedCity = await locateCity();
-      const match = findCityMatch(locatedCity);
-      setCity(match ?? locatedCity);
-      setSearch("");
-    } catch (err) {
-      setLocateError(getErrorMessage(err));
-    } finally {
-      setLocating(false);
-    }
+    const locatedCity = await locate();
+    if (!locatedCity) return;
+    const match = findCityMatch(locatedCity);
+    setCity(match ?? locatedCity);
+    setSearch("");
   }
 
   if (isLoading) return <Loader />;
@@ -103,31 +93,10 @@ export function BarbershopsPage() {
       ) : (
         <div className="cards-grid">
           {filtered.map((barbershop) => (
-            <article key={barbershop.id} className="barbershop-card">
-              {barbershop.profilePhoto ? (
-                <img
-                  src={barbershop.profilePhoto}
-                  alt={barbershop.name}
-                  className="barbershop-card__photo"
-                />
-              ) : (
-                <div className="barbershop-card__photo barbershop-card__photo--placeholder">
-                  <IconScissors size={40} />
-                </div>
-              )}
-              <div className="barbershop-card__body">
-                <h2 className="barbershop-card__name">{barbershop.name}</h2>
-                <p className="barbershop-card__line">
-                  <IconMapPin size={16} /> {barbershop.address}, {barbershop.city}
-                </p>
-                <p className="barbershop-card__line">
-                  <IconClock size={16} /> {MESSAGES.BARBERSHOPS.SCHEDULE_WEEK}:{" "}
-                  {barbershop.weekSchedule}
-                </p>
-                <p className="barbershop-card__line">
-                  <IconClock size={16} /> {MESSAGES.BARBERSHOPS.SCHEDULE_WEEKEND}:{" "}
-                  {barbershop.weekendSchedule}
-                </p>
+            <BarbershopCard
+              key={barbershop.id}
+              barbershop={barbershop}
+              footer={
                 <Link
                   to={buildRoute(ROUTES.CLIENT.BARBERSHOP_EMPLOYEES, {
                     barbershopId: barbershop.id,
@@ -135,8 +104,8 @@ export function BarbershopsPage() {
                 >
                   <Button>{MESSAGES.BARBERSHOPS.VIEW_EMPLOYEES}</Button>
                 </Link>
-              </div>
-            </article>
+              }
+            />
           ))}
         </div>
       )}

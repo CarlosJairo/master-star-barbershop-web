@@ -9,7 +9,16 @@ import { ROUTES } from "@/shared/constants/routes";
 import { getErrorMessage } from "@/shared/lib/apiClient";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
-import { Alert, Button, EmptyState, ErrorState, IconUser, Input, Loader } from "@/shared/ui";
+import {
+  Alert,
+  Button,
+  EmployeeCard,
+  EmptyState,
+  ErrorState,
+  IconUser,
+  Input,
+  Loader,
+} from "@/shared/ui";
 import { useMyBarbershop } from "./hooks";
 
 const SEARCH_DEBOUNCE_MS = 350;
@@ -121,21 +130,15 @@ export function AdminEmployeesPage() {
         ) : (
           <div className="cards-grid">
             {employees.map((employee) => (
-              <article key={employee.id} className="employee-card">
-                <div className="employee-card__avatar" aria-hidden="true">
-                  <IconUser size={32} />
-                </div>
-                <h3 className="employee-card__name">{employee.user.name}</h3>
-                <p className="employee-card__specialty">
-                  {MESSAGES.EMPLOYEES.SPECIALTY}: {employee.specialty}
-                </p>
-                {employee.description ? (
-                  <p className="employee-card__description">{employee.description}</p>
-                ) : null}
-                <Link to={buildRoute(ROUTES.ADMIN.EMPLOYEE_DETAIL, { employeeId: employee.id })}>
-                  <Button variant="secondary">{MESSAGES.ADMIN.EMPLOYEE_DETAIL_BUTTON}</Button>
-                </Link>
-              </article>
+              <EmployeeCard
+                key={employee.id}
+                employee={employee}
+                footer={
+                  <Link to={buildRoute(ROUTES.ADMIN.EMPLOYEE_DETAIL, { employeeId: employee.id })}>
+                    <Button variant="secondary">{MESSAGES.ADMIN.EMPLOYEE_DETAIL_BUTTON}</Button>
+                  </Link>
+                }
+              />
             ))}
           </div>
         )}

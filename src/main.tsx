@@ -13,6 +13,9 @@ import "@/shared/ui/ui.css";
 import "@/app/layout/layout.css";
 import "@/features/auth/auth.css";
 import "@/features/appointments/appointments.css";
+import "@/features/admin/admin.css";
+import "@/features/client/client.css";
+import "@/features/not-found/not-found.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

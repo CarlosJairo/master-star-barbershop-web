@@ -415,3 +415,147 @@
   gap: var(--spacing-2);
   flex-wrap: wrap;
 }
+
+/* ===== Tarjeta de peluquería ===== */
+.barbershop-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.barbershop-card__photo {
+  height: 9rem;
+  width: 100%;
+  object-fit: cover;
+}
+
+.barbershop-card__photo--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.barbershop-card__body {
+  padding: var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  flex: 1;
+}
+
+.barbershop-card__name {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-2);
+}
+
+.barbershop-card__line {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.barbershop-card__body .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.barbershop-card__actions {
+  margin-top: auto;
+  display: flex;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.barbershop-card__actions .btn {
+  margin-top: 0;
+  align-self: auto;
+}
+
+/* ===== Tarjeta de empleado ===== */
+.employee-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.employee-card__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  margin-bottom: var(--spacing-2);
+}
+
+.employee-card__name {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+}
+
+.employee-card__specialty {
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.employee-card__description {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.employee-card .btn {
+  margin-top: var(--spacing-4);
+}
+
+/* ===== Selector de servicios ===== */
+.schedule__services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--spacing-3);
+}
+
+.schedule__service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: var(--spacing-4);
+  border: 2px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-family-base);
+  transition: border-color 0.15s ease;
+}
+
+.schedule__service--selected {
+  border-color: var(--color-secondary);
+  background-color: rgb(0 75 173 / 0.06);
+}
+
+.schedule__service-name {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.schedule__service-price {
+  color: var(--color-secondary);
+  font-weight: 600;
+}

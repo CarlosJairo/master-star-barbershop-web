@@ -1,4 +1,3 @@
-import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { authApi } from "@/features/auth/api";
@@ -9,9 +8,8 @@ import { ROLES } from "@/shared/constants/roles";
 import { ROUTES } from "@/shared/constants/routes";
 import { hasRole } from "@/shared/lib/auth";
 import { getErrorMessage } from "@/shared/lib/apiClient";
-import { queryKeys } from "@/shared/lib/queryKeys";
+import { useMyBarbershop } from "@/shared/hooks";
 import { Alert, Button, ConfirmDialog, ImageUpload, Loader, UserInfoCard } from "@/shared/ui";
-import { clientApi } from "./api";
 import { BarbershopForm } from "./BarbershopForm";
 
 export function ProfilePage() {
@@ -24,17 +22,12 @@ export function ProfilePage() {
   const [avatarError, setAvatarError] = useState<string | null>(null);
   const [savingAvatar, setSavingAvatar] = useState(false);
 
-  const barbershopsQuery = useQuery({
-    queryKey: queryKeys.barbershops,
-    queryFn: () => clientApi.listBarbershops(),
-  });
+  const myBarbershopQuery = useMyBarbershop();
 
   if (!user) return null;
 
   const currentUser = user;
-  const myBarbershop = barbershopsQuery.data?.find(
-    (barbershop) => barbershop.ownerId === currentUser.id,
-  );
+  const myBarbershop = myBarbershopQuery.data;
 
   async function handleDelete(): Promise<void> {
     setConfirmDelete(false);
@@ -92,7 +85,7 @@ export function ProfilePage() {
         </div>
 
         <div className="profile__panel">
-          {barbershopsQuery.isLoading ? (
+          {myBarbershopQuery.isLoading ? (
             <Loader />
           ) : myBarbershop ? (
             <>

@@ -7,7 +7,8 @@ import { useAuth } from "@/features/auth/useAuth";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/lib/apiClient";
 import { findCityMatch } from "@/shared/lib/cities";
-import { locateCity } from "@/shared/lib/geo";
+import { useLocateCity } from "@/shared/hooks";
+import { queryKeys } from "@/shared/lib/queryKeys";
 import {
   Alert,
   Button,
@@ -30,7 +31,7 @@ export function BarbershopForm({ barbershop, onSuccess }: BarbershopFormProps) {
   const { setUser } = useAuth();
   const queryClient = useQueryClient();
   const [error, setError] = useState<string | null>(null);
-  const [locating, setLocating] = useState(false);
+  const { locating, error: locateError, locate } = useLocateCity();
   const isEditing = barbershop !== undefined;
   const {
     register,
@@ -72,8 +73,8 @@ export function BarbershopForm({ barbershop, onSuccess }: BarbershopFormProps) {
         const freshUser = await authApi.me();
         setUser(freshUser);
       }
-      await queryClient.invalidateQueries({ queryKey: ["barbershops"] });
-      await queryClient.invalidateQueries({ queryKey: ["my-barbershop"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.barbershops });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.myBarbershopPrefix });
       onSuccess();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -82,20 +83,14 @@ export function BarbershopForm({ barbershop, onSuccess }: BarbershopFormProps) {
 
   async function handleLocateCity(): Promise<void> {
     setError(null);
-    setLocating(true);
-    try {
-      const locatedCity = await locateCity();
-      const match = findCityMatch(locatedCity);
-      if (!match) {
-        setError(MESSAGES.VALIDATION.CITY_LOCATE_NOT_FOUND);
-        return;
-      }
-      setValue("city", match, { shouldValidate: true });
-    } catch (err) {
-      setError(getErrorMessage(err));
-    } finally {
-      setLocating(false);
+    const locatedCity = await locate();
+    if (!locatedCity) return;
+    const match = findCityMatch(locatedCity);
+    if (!match) {
+      setError(MESSAGES.VALIDATION.CITY_LOCATE_NOT_FOUND);
+      return;
     }
+    setValue("city", match, { shouldValidate: true });
   }
 
   return (
@@ -106,7 +101,7 @@ export function BarbershopForm({ barbershop, onSuccess }: BarbershopFormProps) {
       <h2 className="form__title">
         {isEditing ? MESSAGES.BARBERSHOP_FORM.EDIT_TITLE : MESSAGES.BARBERSHOP_FORM.TITLE}
       </h2>
-      {error ? <Alert variant="error">{error}</Alert> : null}
+      {(error ?? locateError) ? <Alert variant="error">{error ?? locateError}</Alert> : null}
       <Input
         {...register("name")}
         label={MESSAGES.BARBERSHOP_FORM.NAME_LABEL}

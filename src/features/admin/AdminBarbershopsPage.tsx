@@ -6,13 +6,11 @@ import { getErrorMessage } from "@/shared/lib/apiClient";
 import { buildRoute } from "@/shared/lib/routes";
 import {
   Alert,
+  BarbershopCard,
   Button,
   ConfirmDialog,
   EmptyState,
   ErrorState,
-  IconClock,
-  IconMapPin,
-  IconScissors,
   Loader,
 } from "@/shared/ui";
 import { useDeleteBarbershop, useMyBarbershop } from "./hooks";
@@ -60,30 +58,9 @@ export function AdminBarbershopsPage() {
         <Alert variant="error">{getErrorMessage(deleteMutation.error)}</Alert>
       ) : null}
 
-      <article className="barbershop-card">
-        {barbershop.profilePhoto ? (
-          <img
-            src={barbershop.profilePhoto}
-            alt={barbershop.name}
-            className="barbershop-card__photo"
-          />
-        ) : (
-          <div className="barbershop-card__photo barbershop-card__photo--placeholder">
-            <IconScissors size={40} />
-          </div>
-        )}
-        <div className="barbershop-card__body">
-          <h2 className="barbershop-card__name">{barbershop.name}</h2>
-          <p className="barbershop-card__line">
-            <IconMapPin size={16} /> {barbershop.address}, {barbershop.city}
-          </p>
-          <p className="barbershop-card__line">
-            <IconClock size={16} /> {MESSAGES.BARBERSHOPS.SCHEDULE_WEEK}: {barbershop.weekSchedule}
-          </p>
-          <p className="barbershop-card__line">
-            <IconClock size={16} /> {MESSAGES.BARBERSHOPS.SCHEDULE_WEEKEND}:{" "}
-            {barbershop.weekendSchedule}
-          </p>
+      <BarbershopCard
+        barbershop={barbershop}
+        footer={
           <div className="barbershop-card__actions">
             <Link
               to={buildRoute(ROUTES.ADMIN.BARBERSHOP_DETAIL, {
@@ -103,8 +80,8 @@ export function AdminBarbershopsPage() {
               {MESSAGES.ADMIN.DELETE_BARBERSHOP_BUTTON}
             </Button>
           </div>
-        </div>
-      </article>
+        }
+      />
 
       <ConfirmDialog
         open={confirmDelete}

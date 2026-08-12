@@ -1,8 +1,10 @@
 export * from "./Alert";
 export * from "./Badge";
+export * from "./BarbershopCard";
 export * from "./Button";
 export * from "./CityCombobox";
 export * from "./ConfirmDialog";
+export * from "./EmployeeCard";
 export * from "./EmptyState";
 export * from "./ErrorState";
 export * from "./ImageUpload";
@@ -11,5 +13,6 @@ export * from "./Loader";
 export * from "./PasswordInput";
 export * from "./ScheduleEditor";
 export * from "./Select";
+export * from "./ServicePicker";
 export * from "./UserInfoCard";
 export * from "./icons";

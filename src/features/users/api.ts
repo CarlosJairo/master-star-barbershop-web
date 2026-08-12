@@ -31,6 +31,6 @@ export const usersApi = {
   },
 
   async delete(userId: string): Promise<void> {
-    await apiClient.delete<ApiMessageResponse>(API_PATHS.USERS.DELETE(userId));
+    await apiClient.delete<ApiMessageResponse>(API_PATHS.USERS.BY_ID(userId));
   },
 };

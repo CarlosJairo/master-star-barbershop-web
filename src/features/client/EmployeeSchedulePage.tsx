@@ -7,7 +7,16 @@ import { addDays, toISODate } from "@/shared/lib/dates";
 import { formatDate, formatPrice, formatTime, interpolate } from "@/shared/lib/format";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
-import { Alert, Button, EmptyState, ErrorState, IconArrowLeft, Loader, Select } from "@/shared/ui";
+import {
+  Alert,
+  Button,
+  EmptyState,
+  ErrorState,
+  IconArrowLeft,
+  Loader,
+  Select,
+  ServicePicker,
+} from "@/shared/ui";
 import type { PaymentMethod, TimeSlot } from "@/shared/types/api";
 import { describeMutationError, useCreateAppointment } from "@/features/appointments/hooks";
 import { PAYMENT_METHODS } from "@/features/appointments/api";
@@ -178,28 +187,11 @@ export function EmployeeSchedulePage() {
             {services.length === 0 ? (
               <EmptyState message={MESSAGES.SCHEDULE.NO_SLOTS} />
             ) : (
-              <div className="schedule__services">
-                {services.map((service) => {
-                  const selected = selectedServiceIds.includes(service.id);
-                  return (
-                    <button
-                      key={service.id}
-                      type="button"
-                      className={[
-                        "schedule__service",
-                        selected ? "schedule__service--selected" : "",
-                      ]
-                        .filter(Boolean)
-                        .join(" ")}
-                      onClick={() => toggleService(service.id)}
-                      aria-pressed={selected}
-                    >
-                      <span className="schedule__service-name">{service.name}</span>
-                      <span className="schedule__service-price">{formatPrice(service.price)}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              <ServicePicker
+                services={services}
+                selectedIds={selectedServiceIds}
+                onToggle={toggleService}
+              />
             )}
           </section>
 

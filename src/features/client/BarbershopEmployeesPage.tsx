@@ -8,7 +8,7 @@ import { hasRole } from "@/shared/lib/auth";
 import { interpolate } from "@/shared/lib/format";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
-import { Button, EmptyState, ErrorState, IconArrowLeft, IconUser, Loader } from "@/shared/ui";
+import { Button, EmployeeCard, EmptyState, ErrorState, IconArrowLeft, Loader } from "@/shared/ui";
 import { clientApi } from "./api";
 
 export function BarbershopEmployeesPage() {
@@ -62,26 +62,20 @@ export function BarbershopEmployeesPage() {
       ) : (
         <div className="cards-grid">
           {employees.map((employee) => (
-            <article key={employee.id} className="employee-card">
-              <div className="employee-card__avatar" aria-hidden="true">
-                <IconUser size={32} />
-              </div>
-              <h2 className="employee-card__name">{employee.user.name}</h2>
-              <p className="employee-card__specialty">
-                {MESSAGES.EMPLOYEES.SPECIALTY}: {employee.specialty}
-              </p>
-              {employee.description ? (
-                <p className="employee-card__description">{employee.description}</p>
-              ) : null}
-              <Link
-                to={buildRoute(ROUTES.CLIENT.EMPLOYEE_SCHEDULE, {
-                  barbershopId: barbershop?.id ?? "",
-                  employeeId: employee.id,
-                })}
-              >
-                <Button>{MESSAGES.EMPLOYEES.SELECT_BUTTON}</Button>
-              </Link>
-            </article>
+            <EmployeeCard
+              key={employee.id}
+              employee={employee}
+              footer={
+                <Link
+                  to={buildRoute(ROUTES.CLIENT.EMPLOYEE_SCHEDULE, {
+                    barbershopId: barbershop?.id ?? "",
+                    employeeId: employee.id,
+                  })}
+                >
+                  <Button>{MESSAGES.EMPLOYEES.SELECT_BUTTON}</Button>
+                </Link>
+              }
+            />
           ))}
         </div>
       )}

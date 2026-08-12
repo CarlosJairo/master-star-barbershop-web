@@ -1,37 +1,35 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { appointmentApi } from "@/features/appointments/api";
 import { AppointmentsList } from "@/features/appointments/AppointmentsList";
-import {
-  describeMutationError,
-  useCancelAppointment,
-  useChangeAppointmentStatus,
-  useCompleteAppointment,
-} from "@/features/appointments/hooks";
+import { describeMutationError, useChangeAppointmentStatus } from "@/features/appointments/hooks";
 import { MESSAGES } from "@/shared/constants/messages";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import { Alert, Button, ConfirmDialog } from "@/shared/ui";
 import type { Appointment, AppointmentStatus } from "@/shared/types/api";
 
 export function EmployeeAppointmentsPage() {
-  const cancelMutation = useCancelAppointment();
-  const completeMutation = useCompleteAppointment();
+  const cancelMutation = useChangeAppointmentStatus();
+  const completeMutation = useChangeAppointmentStatus();
   const reopenMutation = useChangeAppointmentStatus();
   const [confirmTarget, setConfirmTarget] = useState<Appointment | null>(null);
 
   function handleConfirmCancel(): void {
     if (!confirmTarget) return;
-    cancelMutation.mutate(confirmTarget.id);
+    cancelMutation.mutate({ appointmentId: confirmTarget.id, status: "CANCELLED" });
     setConfirmTarget(null);
   }
 
-  function renderActions(appointment: Appointment): React.ReactNode {
+  function renderActions(appointment: Appointment): ReactNode {
     if (appointment.status === "PENDING") {
       return (
         <>
           <Button
             variant="secondary"
             loading={completeMutation.isPending}
-            onClick={() => completeMutation.mutate(appointment.id)}
+            onClick={() =>
+              completeMutation.mutate({ appointmentId: appointment.id, status: "COMPLETED" })
+            }
           >
             {MESSAGES.APPOINTMENTS.COMPLETE_BUTTON}
           </Button>
