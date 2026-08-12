@@ -1,15 +1,7 @@
 import { Link } from "react-router-dom";
 import { MESSAGES } from "@/shared/constants/messages";
 import { ROUTES } from "@/shared/constants/routes";
-import {
-  Button,
-  EmptyState,
-  IconBriefcase,
-  IconCalendar,
-  IconScissors,
-  IconUser,
-  Loader,
-} from "@/shared/ui";
+import { Button, EmptyState, IconBriefcase, IconCalendar, IconUser, Loader } from "@/shared/ui";
 import { useBarbershopStats, useMyBarbershop } from "./hooks";
 
 export function AdminHomePage() {
@@ -68,12 +60,6 @@ export function AdminHomePage() {
               <span className="stat-card__label">{MESSAGES.ADMIN.STATS_TOTAL}</span>
             </div>
           </div>
-          <Link to={ROUTES.ADMIN.RESERVATIONS}>
-            <Button variant="secondary">
-              <IconScissors size={16} />
-              {MESSAGES.ADMIN.RESERVATIONS_BUTTON}
-            </Button>
-          </Link>
         </section>
       ) : null}
 
