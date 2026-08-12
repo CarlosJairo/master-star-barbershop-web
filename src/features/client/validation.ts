@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MESSAGES } from "@/shared/constants/messages";
+import { findCityMatch } from "@/shared/lib/cities";
 import { isImageDataUrl } from "@/shared/lib/images";
 
 const TIME_24H_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -37,7 +38,10 @@ export const barbershopSchema = z.object({
     .string()
     .trim()
     .min(1, { message: MESSAGES.VALIDATION.FIELD_REQUIRED })
-    .min(2, { message: MESSAGES.VALIDATION.MIN_2 }),
+    .min(2, { message: MESSAGES.VALIDATION.MIN_2 })
+    .refine((value) => findCityMatch(value) !== null, {
+      message: MESSAGES.VALIDATION.CITY_INVALID,
+    }),
   schedule: barbershopScheduleSchema,
   profilePhoto: z
     .string()

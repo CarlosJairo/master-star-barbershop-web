@@ -1,6 +1,7 @@
 export * from "./Alert";
 export * from "./Badge";
 export * from "./Button";
+export * from "./CityCombobox";
 export * from "./ConfirmDialog";
 export * from "./EmptyState";
 export * from "./ErrorState";

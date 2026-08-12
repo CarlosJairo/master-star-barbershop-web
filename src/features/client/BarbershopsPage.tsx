@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { MESSAGES } from "@/shared/constants/messages";
 import { ROUTES } from "@/shared/constants/routes";
 import { getErrorMessage } from "@/shared/lib/apiClient";
+import { findCityMatch, normalizeCity } from "@/shared/lib/cities";
 import { locateCity } from "@/shared/lib/geo";
 import { buildRoute } from "@/shared/lib/routes";
 import { queryKeys } from "@/shared/lib/queryKeys";
@@ -42,7 +43,7 @@ export function BarbershopsPage() {
     const term = search.trim().toLowerCase();
     return data.filter((barbershop) => {
       const matchesName = !term || barbershop.name.toLowerCase().includes(term);
-      const matchesCity = !city || barbershop.city === city;
+      const matchesCity = !city || normalizeCity(barbershop.city) === normalizeCity(city);
       return matchesName && matchesCity;
     });
   }, [data, search, city]);
@@ -52,7 +53,8 @@ export function BarbershopsPage() {
     setLocating(true);
     try {
       const locatedCity = await locateCity();
-      setCity(locatedCity);
+      const match = findCityMatch(locatedCity);
+      setCity(match ?? locatedCity);
       setSearch("");
     } catch (err) {
       setLocateError(getErrorMessage(err));

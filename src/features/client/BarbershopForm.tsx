@@ -6,8 +6,17 @@ import { authApi } from "@/features/auth/api";
 import { useAuth } from "@/features/auth/useAuth";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/lib/apiClient";
+import { findCityMatch } from "@/shared/lib/cities";
 import { locateCity } from "@/shared/lib/geo";
-import { Alert, Button, ImageUpload, Input, IconMapPin, ScheduleEditor } from "@/shared/ui";
+import {
+  Alert,
+  Button,
+  CityCombobox,
+  ImageUpload,
+  Input,
+  IconMapPin,
+  ScheduleEditor,
+} from "@/shared/ui";
 import type { Barbershop } from "@/shared/types/api";
 import { clientApi } from "./api";
 import { barbershopSchema, type BarbershopFormValues } from "./validation";
@@ -39,11 +48,12 @@ export function BarbershopForm({ barbershop, onSuccess }: BarbershopFormProps) {
           schedule: barbershop.schedule,
           profilePhoto: barbershop.profilePhoto ?? "",
         }
-      : { profilePhoto: "", schedule: [] },
+      : { city: "", profilePhoto: "", schedule: [] },
   });
 
   const schedule = watch("schedule");
   const profilePhoto = watch("profilePhoto");
+  const city = watch("city");
 
   async function submitForm(values: BarbershopFormValues): Promise<void> {
     setError(null);
@@ -74,8 +84,13 @@ export function BarbershopForm({ barbershop, onSuccess }: BarbershopFormProps) {
     setError(null);
     setLocating(true);
     try {
-      const city = await locateCity();
-      setValue("city", city, { shouldValidate: true });
+      const locatedCity = await locateCity();
+      const match = findCityMatch(locatedCity);
+      if (!match) {
+        setError(MESSAGES.VALIDATION.CITY_LOCATE_NOT_FOUND);
+        return;
+      }
+      setValue("city", match, { shouldValidate: true });
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -104,11 +119,11 @@ export function BarbershopForm({ barbershop, onSuccess }: BarbershopFormProps) {
         placeholder={MESSAGES.BARBERSHOP_FORM.ADDRESS_PLACEHOLDER}
         error={errors.address?.message}
       />
-      <Input
-        {...register("city")}
+      <CityCombobox
+        value={city}
+        onChange={(next) => setValue("city", next, { shouldValidate: true })}
         label={MESSAGES.BARBERSHOP_FORM.CITY_LABEL}
         placeholder={MESSAGES.BARBERSHOP_FORM.CITY_PLACEHOLDER}
-        autoComplete="address-level2"
         error={errors.city?.message}
         trailing={
           <button
