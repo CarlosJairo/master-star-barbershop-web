@@ -64,6 +64,11 @@ export function CityCombobox({
       setOpen(false);
       setActiveIndex(-1);
       onChange(match);
+    } else if (!normalizeCity(query)) {
+      setQuery("");
+      setOpen(false);
+      setActiveIndex(-1);
+      onChange("");
     } else {
       setOpen(false);
       setActiveIndex(-1);

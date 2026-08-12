@@ -62,6 +62,17 @@ describe("CityCombobox", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it("emite un valor vacío al salir del foco con el campo limpio", () => {
+    const { onChange } = setup();
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, { target: { value: "Bogotá" } });
+    fireEvent.blur(input);
+    fireEvent.change(input, { target: { value: "" } });
+    fireEvent.blur(input);
+
+    expect(onChange).toHaveBeenLastCalledWith("");
+  });
+
   it("selecciona con Enter la opción activa", () => {
     const { onChange } = setup();
     const input = screen.getByRole("combobox");

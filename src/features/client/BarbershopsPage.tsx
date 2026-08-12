@@ -11,11 +11,11 @@ import {
   Alert,
   BarbershopCard,
   Button,
+  CityCombobox,
   EmptyState,
   ErrorState,
   IconMapPin,
   Loader,
-  Select,
 } from "@/shared/ui";
 import { clientApi } from "./api";
 
@@ -27,13 +27,6 @@ export function BarbershopsPage() {
     queryKey: queryKeys.barbershops,
     queryFn: () => clientApi.listBarbershops(),
   });
-
-  const cityOptions = useMemo(() => {
-    const cities = new Set(
-      (data ?? []).map((barbershop) => barbershop.city.trim()).filter(Boolean),
-    );
-    return [...cities].map((value) => ({ value, label: value }));
-  }, [data]);
 
   const filtered = useMemo(() => {
     if (!data) return [];
@@ -71,18 +64,15 @@ export function BarbershopsPage() {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
-        {cityOptions.length > 0 ? (
-          <Select
-            label=""
-            aria-label={MESSAGES.BARBERSHOPS.CITY_FILTER_LABEL}
-            value={city}
-            onChange={(event) => setCity(event.target.value)}
-            placeholder={MESSAGES.BARBERSHOPS.CITY_FILTER_ALL}
-            options={cityOptions}
-          />
-        ) : null}
+        <CityCombobox
+          label={MESSAGES.BARBERSHOPS.CITY_FILTER_LABEL}
+          placeholder={MESSAGES.BARBERSHOPS.CITY_FILTER_ALL}
+          value={city}
+          onChange={setCity}
+        />
         <Button variant="secondary" onClick={() => void handleLocate()} loading={locating}>
           <IconMapPin size={16} />
+          {` `}
           {MESSAGES.BARBERSHOPS.USE_MY_LOCATION}
         </Button>
       </div>
